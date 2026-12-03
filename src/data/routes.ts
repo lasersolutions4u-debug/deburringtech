@@ -1,0 +1,17 @@
+import { seriesList } from './products'
+
+/** Canonical paths prerendered for SEO / GEO crawlers. */
+export const prerenderRoutes = [
+  '/',
+  '/products',
+  ...seriesList.map((s) => `/products/${s.id}`),
+  '/advantages',
+  '/applications',
+  '/factory',
+  '/contact',
+  '/guides/magnetic-vs-vacuum',
+  '/guides/wet-vs-dry-dust',
+  '/guides/choose-series',
+  '/privacy',
+  '/terms',
+] as const

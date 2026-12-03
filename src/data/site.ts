@@ -1,0 +1,31 @@
+export const site = {
+  brand: 'EUCHIO',
+  productLine: 'DeburringTech',
+  tagline: 'Metal deburring machines for laser-cut sheet metal',
+  email: 'sales@deburringtech.com',
+  whatsapp: '+8618615584502',
+  whatsappDisplay: '+86 186 1558 4502',
+  address: 'Jinan, Shandong, China',
+  domain: 'deburringtech.com',
+  origin: 'https://deburringtech.com',
+  defaultOgImage: '/products/hero-machine.jpg',
+  locale: 'en_US',
+} as const
+
+export const absoluteUrl = (path = '/') => {
+  if (path.startsWith('http')) return path
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  return `${site.origin}${normalized === '/' ? '/' : normalized}`
+}
+
+export const whatsappLink = `https://wa.me/${site.whatsapp.replace(/\D/g, '')}`
+export const mailtoLink = `mailto:${site.email}`
+
+export const nav = [
+  { to: '/', label: 'Home' },
+  { to: '/products', label: 'Products' },
+  { to: '/advantages', label: 'Advantages' },
+  { to: '/applications', label: 'Applications' },
+  { to: '/factory', label: 'Factory' },
+  { to: '/contact', label: 'Contact' },
+] as const

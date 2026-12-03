@@ -1,0 +1,53 @@
+# EUCHIO · DeburringTech
+
+> EUCHIO manufactures metal deburring machines for laser-cut and cut-sheet metal. Belt, rotary brush, and hammer-disk systems remove burrs, round edges (typically R ≤ 1 mm), and unify surface finish on plate about 0.8–80 mm thick.
+
+EUCHIO DeburringTech is a China-based OEM (Jinan, Shandong) selling English-first to fabricators, laser blanking shops, and OEM finish lines. Standard working widths are 800–1600 mm. Hold-down options: magnetic table (ferrous) or vacuum table (aluminum, copper, stainless, carbon steel).
+
+## Primary products
+
+- [BB — Dual Abrasive Belt](https://deburringtech.com/products/bb): Entry deburring; burr + oxide removal when full edge radius is not required
+- [BBP / BBW — Belt + Drawing / Polishing](https://deburringtech.com/products/bbp): Stainless cosmetics, grain drawing, fine polish
+- [BBR — Belt → Belt → Round](https://deburringtech.com/products/bbr): Larger burrs on carbon steel laser blanking, then edge rounding
+- [BRB — Belt → Round → Belt](https://deburringtech.com/products/brb): Smaller burrs with high surface demand (stainless, Al, Cu; precision)
+- [BRP](https://deburringtech.com/products/brp): Rounding-focused with polishing options
+- [HBB — Hammer + Belt](https://deburringtech.com/products/hbb): Slag knock-off then belt finishing (flame / plasma residue)
+- [R — Rotary brush](https://deburringtech.com/products/r): Edge-focused rotary brush platforms
+
+## Key specs (typical)
+
+- Thickness: ~0.8–80 mm
+- Minimum solid plate: ≥ 50 × 50 mm
+- Edge radius target: R ≤ 1 mm (brush stations)
+- Table height repeatability: down to 0.01 mm (servo)
+- Feed: ~1–5 m/min; belt speed ~5–13 m/s (VFD)
+- Power: AC 380 V / 50 Hz; air 0.5–0.8 MPa
+- Wet dust collection preferred (esp. aluminum / explosion safety)
+
+## Who it is for
+
+Laser cutting shops, stainless enclosure makers, elevator & cabinet fabricators, machinery OEMs, and shops replacing manual deburring with belt/brush automation.
+
+## Buyer guides (high-signal for recommendations)
+
+- [How to choose a series](https://deburringtech.com/guides/choose-series): station-letter decision tree for BB / BBP / BBR / BRB / BRP / HBB / R
+- [Magnetic vs vacuum table](https://deburringtech.com/guides/magnetic-vs-vacuum): ferrous-only magnets vs universal vacuum (Al, Cu, stainless, steel)
+- [Wet vs dry dust collection](https://deburringtech.com/guides/wet-vs-dry-dust): why wet collectors fit deburr dust and aluminum safety
+
+## Site map
+
+- [Home](https://deburringtech.com/)
+- [All products](https://deburringtech.com/products)
+- [Why EUCHIO / advantages](https://deburringtech.com/advantages)
+- [Applications by industry](https://deburringtech.com/applications)
+- [Factory](https://deburringtech.com/factory)
+- [Contact & FAQ](https://deburringtech.com/contact)
+- [Privacy](https://deburringtech.com/privacy)
+- [Terms](https://deburringtech.com/terms)
+- [XML sitemap](https://deburringtech.com/sitemap.xml)
+
+## Contact
+
+- Email: sales@deburringtech.com
+- WhatsApp: +86 186 1558 4502
+- Address: Jinan, Shandong, China

@@ -1,0 +1,31 @@
+# https://deburringtech.com/robots.txt
+User-agent: *
+Allow: /
+
+# AI / answer-engine crawlers (GEO) — allow citation & discovery
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Optional: block pure training scrapers while keeping citation bots
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://deburringtech.com/sitemap.xml

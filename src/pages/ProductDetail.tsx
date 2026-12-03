@@ -1,0 +1,224 @@
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { JsonLd } from '../components/JsonLd'
+import { PageMeta } from '../components/PageMeta'
+import {
+  bbPowerByWidth,
+  getSeries,
+  sharedProcessSpecs,
+} from '../data/products'
+import { productSchema } from '../data/schema'
+
+export function ProductDetail() {
+  const { id = '' } = useParams()
+  const series = getSeries(id)
+
+  if (!series) {
+    return <Navigate to="/products" replace />
+  }
+
+  return (
+    <>
+      <PageMeta
+        title={`${series.code} Metal Deburring Machine — ${series.name}`}
+        description={series.summary}
+        path={`/products/${series.id}`}
+        image={series.image}
+        type="product"
+      />
+      <JsonLd id="product" data={productSchema(series)} />
+      <section className="page-hero">
+        <div className="container">
+          <Breadcrumbs
+            items={[
+              { label: 'Home', path: '/' },
+              { label: 'Products', path: '/products' },
+              { label: series.code },
+            ]}
+          />
+          <div className="eyebrow">{series.code}</div>
+          <h1>{series.name}</h1>
+          <p>{series.summary}</p>
+          <div className="process-steps" aria-label="Process order">
+            {series.processSteps.map((step, i) => (
+              <span key={`${step}-${i}`}>
+                {i > 0 ? <i aria-hidden> → </i> : null}
+                {step}
+              </span>
+            ))}
+          </div>
+          <div className="btn-group">
+            <Link to="/contact" className="btn btn-primary">
+              Request this series
+            </Link>
+            <Link to="/products" className="btn btn-ghost">
+              All series
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container split">
+          <img src={series.image} alt={`${series.code} machine`} />
+          <div>
+            <div className="eyebrow">Fit</div>
+            <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', textTransform: 'uppercase', marginTop: '0.7rem' }}>
+              Where this series wins
+            </h2>
+            <div className="two-col" style={{ marginTop: '1.25rem' }}>
+              <div className="panel">
+                <h3>Best for</h3>
+                <ul className="feature-list">
+                  {series.bestFor.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="panel">
+                <h3>Not ideal for</h3>
+                <ul className="feature-list">
+                  {series.notIdealFor.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="pill-row">
+              {series.industries.map((ind) => (
+                <span className="pill" key={ind}>
+                  {ind}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {series.processImage ? (
+        <section className="section band">
+          <div className="container split">
+            <div>
+              <div className="eyebrow">Stations</div>
+              <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', textTransform: 'uppercase', marginTop: '0.7rem' }}>
+                Process layout
+              </h2>
+              <p style={{ color: 'var(--muted)', marginTop: '1rem' }}>
+                Working widths available: {series.widths.join(' / ')} mm. Model codes start
+                with the max grinding width (example: 1000BBR = 1000 mm, dual belt + rounding).
+              </p>
+            </div>
+            <img src={series.processImage} alt={`${series.code} process diagram`} loading="lazy" />
+          </div>
+        </section>
+      ) : null}
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">Models</div>
+            <h2>Representative machines</h2>
+          </div>
+          <div className="card-grid">
+            {series.models.map((m) => (
+              <article className="product-card" key={m.model}>
+                <figure>
+                  <img src={m.image} alt={m.model} loading="lazy" />
+                </figure>
+                <div className="body">
+                  <div className="code">{series.code}</div>
+                  <h3>{m.model}</h3>
+                  <p>Contact sales for full configuration, platform type, and dust collection.</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section band">
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">Specs</div>
+            <h2>Shared process envelope</h2>
+            <p>Reference values for the product family. Final power and weight depend on width and options.</p>
+          </div>
+          <div className="table-wrap">
+            <table>
+              <tbody>
+                <tr>
+                  <th>Thickness</th>
+                  <td>{sharedProcessSpecs.thickness}</td>
+                </tr>
+                <tr>
+                  <th>Min. part</th>
+                  <td>{sharedProcessSpecs.minSize}</td>
+                </tr>
+                <tr>
+                  <th>Feed speed</th>
+                  <td>{sharedProcessSpecs.feed}</td>
+                </tr>
+                <tr>
+                  <th>Belt speed</th>
+                  <td>{sharedProcessSpecs.beltSpeed}</td>
+                </tr>
+                <tr>
+                  <th>Voltage</th>
+                  <td>{sharedProcessSpecs.voltage}</td>
+                </tr>
+                <tr>
+                  <th>Air</th>
+                  <td>{sharedProcessSpecs.air}</td>
+                </tr>
+                <tr>
+                  <th>Edge radius</th>
+                  <td>{sharedProcessSpecs.chamferR}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {series.id === 'bb' || series.id === 'bbp' || series.id === 'bbr' || series.id === 'brb' ? (
+            <>
+              <h3 style={{ margin: '2rem 0 1rem', textTransform: 'uppercase' }}>
+                BB-family width reference (magnetic / vacuum kW, weight)
+              </h3>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Width</th>
+                      <th>Belt size</th>
+                      <th>Magnetic kW*</th>
+                      <th>Vacuum kW*</th>
+                      <th>Weight kg</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {series.widths.map((w) => {
+                      const row = bbPowerByWidth[w]
+                      if (!row) return null
+                      return (
+                        <tr key={w}>
+                          <td>{w} mm</td>
+                          <td>{row.belt}</td>
+                          <td>{row.magKw}</td>
+                          <td>{row.vacKw}</td>
+                          <td>{row.weightKg}</td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p style={{ color: 'var(--muted)', marginTop: '0.85rem', fontSize: '0.9rem' }}>
+                * Power excludes dust collector. Other series follow the same width ladder with
+                different station loads — ask for the model datasheet.
+              </p>
+            </>
+          ) : null}
+        </div>
+      </section>
+    </>
+  )
+}
