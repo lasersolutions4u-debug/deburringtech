@@ -8,34 +8,66 @@ import { mailtoLink, site, whatsappLink } from '../data/site'
 
 const faqSchema = faqPageSchema()
 
+type FieldErrors = Partial<Record<'name' | 'email' | 'series' | 'message', string>>
+
 export function Contact() {
-  const [sentHint, setSentHint] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [errors, setErrors] = useState<FieldErrors>({})
+  const [formError, setFormError] = useState('')
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const name = String(data.get('name') || '')
-    const company = String(data.get('company') || '')
-    const email = String(data.get('email') || '')
-    const series = String(data.get('series') || '')
-    const material = String(data.get('material') || '')
-    const message = String(data.get('message') || '')
+    const form = e.currentTarget
+    const data = new FormData(form)
 
-    const subject = encodeURIComponent(`Deburring machine inquiry — ${company || name || 'website'}`)
-    const body = encodeURIComponent(
-      [
-        `Name: ${name}`,
-        `Company: ${company}`,
-        `Email: ${email}`,
-        `Series interest: ${series}`,
-        `Material / process: ${material}`,
-        '',
-        message,
-      ].join('\n'),
-    )
+    const name = String(data.get('name') || '').trim()
+    const company = String(data.get('company') || '').trim()
+    const email = String(data.get('email') || '').trim()
+    const series = String(data.get('series') || '').trim()
+    const material = String(data.get('material') || '').trim()
+    const message = String(data.get('message') || '').trim()
+    const website = String(data.get('website') || '').trim()
 
-    setSentHint(true)
-    window.location.href = `${mailtoLink}?subject=${subject}&body=${body}`
+    const nextErrors: FieldErrors = {}
+    if (name.length < 2) nextErrors.name = 'Please enter your name.'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = 'Please enter a valid email.'
+    if (!series) nextErrors.series = 'Please select a series interest.'
+    if (message.length < 10) nextErrors.message = 'Please add a short message (at least 10 characters).'
+
+    setErrors(nextErrors)
+    setFormError('')
+    if (Object.keys(nextErrors).length) {
+      setStatus('idle')
+      return
+    }
+
+    setStatus('sending')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, company, email, series, material, message, website }),
+      })
+      const payload = (await res.json().catch(() => ({}))) as {
+        ok?: boolean
+        error?: string
+        errors?: FieldErrors
+      }
+
+      if (!res.ok || !payload.ok) {
+        if (payload.errors) setErrors(payload.errors)
+        setFormError(payload.error || 'Could not send. Please try WhatsApp or email us directly.')
+        setStatus('error')
+        return
+      }
+
+      setStatus('sent')
+      form.reset()
+      setErrors({})
+    } catch {
+      setFormError('Network error. Please email sales@deburringtech.com or use WhatsApp.')
+      setStatus('error')
+    }
   }
 
   return (
@@ -87,24 +119,37 @@ export function Contact() {
             </a>
           </div>
 
-          <form className="form" onSubmit={onSubmit}>
+          <form className="form" onSubmit={onSubmit} noValidate>
             <div className="eyebrow">Inquiry</div>
             <h2 style={{ fontSize: '1.8rem', textTransform: 'uppercase' }}>Tell us about the part</h2>
-            <label>
+
+            <label className={errors.name ? 'has-error' : undefined}>
               Name
-              <input name="name" required placeholder="Your name" />
+              <input name="name" autoComplete="name" required placeholder="Your name" aria-invalid={!!errors.name} />
+              {errors.name ? <span className="field-error">{errors.name}</span> : null}
             </label>
+
             <label>
               Company
-              <input name="company" placeholder="Company name" />
+              <input name="company" autoComplete="organization" placeholder="Company name" />
             </label>
-            <label>
+
+            <label className={errors.email ? 'has-error' : undefined}>
               Email
-              <input name="email" type="email" required placeholder="you@company.com" />
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                placeholder="you@company.com"
+                aria-invalid={!!errors.email}
+              />
+              {errors.email ? <span className="field-error">{errors.email}</span> : null}
             </label>
-            <label>
+
+            <label className={errors.series ? 'has-error' : undefined}>
               Series interest
-              <select name="series" defaultValue="">
+              <select name="series" defaultValue="" required aria-invalid={!!errors.series}>
                 <option value="" disabled>
                   Select…
                 </option>
@@ -116,22 +161,52 @@ export function Contact() {
                 <option>HBB</option>
                 <option>Not sure — need recommendation</option>
               </select>
+              {errors.series ? <span className="field-error">{errors.series}</span> : null}
             </label>
+
             <label>
               Material / cutting process
               <input name="material" placeholder="e.g. stainless laser cut, 2 mm" />
             </label>
-            <label>
+
+            <label className={errors.message ? 'has-error' : undefined}>
               Message
-              <textarea name="message" rows={5} placeholder="Burr size, target finish, width needed…" />
+              <textarea
+                name="message"
+                rows={5}
+                required
+                placeholder="Burr size, target finish, width needed…"
+                aria-invalid={!!errors.message}
+              />
+              {errors.message ? <span className="field-error">{errors.message}</span> : null}
             </label>
-            <button className="btn btn-primary" type="submit">
-              Open email draft
+
+            {/* Honeypot */}
+            <div className="hp" aria-hidden="true">
+              <label>
+                Website
+                <input name="website" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+
+            <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send inquiry'}
             </button>
-            {sentHint ? (
-              <p style={{ color: 'var(--muted)', fontSize: '0.92rem' }}>
-                Your mail app should open with a pre-filled message. If nothing opens, write us
-                at {site.email}.
+
+            {status === 'sent' ? (
+              <p className="form-note form-note-ok">
+                Inquiry sent to {site.email}. We will reply from the sales desk. If this is the first
+                submission, please also check that inbox for a one-time FormSubmit confirmation link.
+              </p>
+            ) : null}
+            {status === 'error' && formError ? <p className="form-note form-note-err">{formError}</p> : null}
+            {status === 'idle' ? (
+              <p className="form-note">
+                Submissions go to {site.email}. Prefer chat?{' '}
+                <a href={whatsappLink} target="_blank" rel="noreferrer">
+                  WhatsApp
+                </a>
+                .
               </p>
             ) : null}
           </form>
