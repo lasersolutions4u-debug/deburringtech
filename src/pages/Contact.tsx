@@ -7,6 +7,7 @@ import { faqPageSchema } from '../data/schema'
 import { mailtoLink, site, whatsappLink } from '../data/site'
 
 const faqSchema = faqPageSchema()
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${site.email}`
 
 type FieldErrors = Partial<Record<'name' | 'email' | 'series' | 'message', string>>
 
@@ -41,22 +42,55 @@ export function Contact() {
       return
     }
 
+    // Honeypot filled → pretend success
+    if (website) {
+      setStatus('sent')
+      form.reset()
+      return
+    }
+
     setStatus('sending')
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, company, email, series, material, message, website }),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          company,
+          email,
+          series,
+          material,
+          message,
+          _subject: `Deburring inquiry — ${company || name}`,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: email,
+        }),
       })
+
       const payload = (await res.json().catch(() => ({}))) as {
-        ok?: boolean
+        success?: string | boolean
+        message?: string
         error?: string
-        errors?: FieldErrors
       }
 
-      if (!res.ok || !payload.ok) {
-        if (payload.errors) setErrors(payload.errors)
-        setFormError(payload.error || 'Could not send. Please try WhatsApp or email us directly.')
+      const ok =
+        res.ok &&
+        (payload.success === true ||
+          payload.success === 'true' ||
+          String(payload.message || '')
+            .toLowerCase()
+            .includes('sent'))
+
+      if (!ok) {
+        setFormError(
+          payload.message ||
+            payload.error ||
+            `Could not send. Please email ${site.email} or use WhatsApp.`,
+        )
         setStatus('error')
         return
       }
@@ -65,7 +99,7 @@ export function Contact() {
       form.reset()
       setErrors({})
     } catch {
-      setFormError('Network error. Please email sales@deburringtech.com or use WhatsApp.')
+      setFormError(`Network error. Please email ${site.email} or use WhatsApp.`)
       setStatus('error')
     }
   }
@@ -181,7 +215,6 @@ export function Contact() {
               {errors.message ? <span className="field-error">{errors.message}</span> : null}
             </label>
 
-            {/* Honeypot */}
             <div className="hp" aria-hidden="true">
               <label>
                 Website
@@ -195,8 +228,8 @@ export function Contact() {
 
             {status === 'sent' ? (
               <p className="form-note form-note-ok">
-                Inquiry sent to {site.email}. We will reply from the sales desk. If this is the first
-                submission, please also check that inbox for a one-time FormSubmit confirmation link.
+                Inquiry queued for {site.email}. If this is the first submission, open that inbox and
+                confirm the FormSubmit activation email once — then future inquiries arrive normally.
               </p>
             ) : null}
             {status === 'error' && formError ? <p className="form-note form-note-err">{formError}</p> : null}
