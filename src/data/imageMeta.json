@@ -1,0 +1,477 @@
+{
+  "/applications/cabinets.jpg": {
+    "webp": "/applications/cabinets.webp",
+    "width": 1600,
+    "height": 1142
+  },
+  "/applications/components.jpg": {
+    "webp": "/applications/components.webp",
+    "width": 1600,
+    "height": 1142
+  },
+  "/applications/elevator.jpg": {
+    "webp": "/applications/elevator.webp",
+    "width": 1600,
+    "height": 1142
+  },
+  "/applications/flame.jpg": {
+    "webp": "/applications/flame.webp",
+    "width": 1600,
+    "height": 1067
+  },
+  "/applications/laser.jpg": {
+    "webp": "/applications/laser.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/applications/machinery.jpg": {
+    "webp": "/applications/machinery.webp",
+    "width": 1600,
+    "height": 1067
+  },
+  "/applications/precision.jpg": {
+    "webp": "/applications/precision.webp",
+    "width": 1600,
+    "height": 1199
+  },
+  "/applications/semiconductor.jpg": {
+    "webp": "/applications/semiconductor.webp",
+    "width": 1600,
+    "height": 1067
+  },
+  "/applications/stainless.jpg": {
+    "webp": "/applications/stainless.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "/details/euchio-10-inch-plc-touchscreen-hmi.jpg": {
+    "webp": "/details/euchio-10-inch-plc-touchscreen-hmi.webp",
+    "width": 954,
+    "height": 538
+  },
+  "/details/euchio-10mm-thick-conveyor-belt.jpg": {
+    "webp": "/details/euchio-10mm-thick-conveyor-belt.webp",
+    "width": 652,
+    "height": 870
+  },
+  "/details/euchio-air-pressure-alarm-protection.jpg": {
+    "webp": "/details/euchio-air-pressure-alarm-protection.webp",
+    "width": 859,
+    "height": 610
+  },
+  "/details/euchio-ce-standard-electrical-cabinet-vfd.jpg": {
+    "webp": "/details/euchio-ce-standard-electrical-cabinet-vfd.webp",
+    "width": 1008,
+    "height": 756
+  },
+  "/details/euchio-chamfering-roller-brushes.jpg": {
+    "webp": "/details/euchio-chamfering-roller-brushes.webp",
+    "width": 1632,
+    "height": 1224
+  },
+  "/details/euchio-custom-premium-conveyor-belt-inlet.jpg": {
+    "webp": "/details/euchio-custom-premium-conveyor-belt-inlet.webp",
+    "width": 1008,
+    "height": 756
+  },
+  "/details/euchio-door-interlock-thickness-detector.jpg": {
+    "webp": "/details/euchio-door-interlock-thickness-detector.webp",
+    "width": 669,
+    "height": 769
+  },
+  "/details/euchio-dust-proof-bellows-cable-protection.jpg": {
+    "webp": "/details/euchio-dust-proof-bellows-cable-protection.webp",
+    "width": 1200,
+    "height": 1600
+  },
+  "/details/euchio-emergency-stop-buttons-inlet-outlet.jpg": {
+    "webp": "/details/euchio-emergency-stop-buttons-inlet-outlet.webp",
+    "width": 1050,
+    "height": 885
+  },
+  "/details/euchio-quick-install-aerospace-connector.jpg": {
+    "webp": "/details/euchio-quick-install-aerospace-connector.webp",
+    "width": 1200,
+    "height": 1600
+  },
+  "/details/euchio-servo-platform-001mm-positioning.jpg": {
+    "webp": "/details/euchio-servo-platform-001mm-positioning.webp",
+    "width": 669,
+    "height": 604
+  },
+  "/details/euchio-silicon-carbide-abrasive-belt.jpg": {
+    "webp": "/details/euchio-silicon-carbide-abrasive-belt.webp",
+    "width": 697,
+    "height": 678
+  },
+  "/factory/IMG_20261017_102212.jpg": {
+    "webp": "/factory/IMG_20261017_102212.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/IMG_20261017_114825.jpg": {
+    "webp": "/factory/IMG_20261017_114825.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/IMG_20261017_114839.jpg": {
+    "webp": "/factory/IMG_20261017_114839.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/IMG_20261017_114943.jpg": {
+    "webp": "/factory/IMG_20261017_114943.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/IMG_20261017_115040.jpg": {
+    "webp": "/factory/IMG_20261017_115040.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/IMG_20261017_115127.jpg": {
+    "webp": "/factory/IMG_20261017_115127.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/products/1000BB-process.jpg": {
+    "webp": "/products/1000BB-process.webp",
+    "width": 500,
+    "height": 500
+  },
+  "/products/1000BB.jpg": {
+    "webp": "/products/1000BB.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/1000BBR-process.jpg": {
+    "webp": "/products/1000BBR-process.webp",
+    "width": 500,
+    "height": 500
+  },
+  "/products/1000BBR.jpg": {
+    "webp": "/products/1000BBR.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/1000BBW-process.jpg": {
+    "webp": "/products/1000BBW-process.webp",
+    "width": 500,
+    "height": 500
+  },
+  "/products/1000BBW.jpg": {
+    "webp": "/products/1000BBW.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/1000BRB-process.jpg": {
+    "webp": "/products/1000BRB-process.webp",
+    "width": 500,
+    "height": 500
+  },
+  "/products/1000BRB.jpg": {
+    "webp": "/products/1000BRB.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/1000HBBB.jpg": {
+    "webp": "/products/1000HBBB.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/1000R-process.jpg": {
+    "webp": "/products/1000R-process.webp",
+    "width": 500,
+    "height": 500
+  },
+  "/products/1000R.jpg": {
+    "webp": "/products/1000R.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/1300BBR.jpg": {
+    "webp": "/products/1300BBR.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/1300BRB.jpg": {
+    "webp": "/products/1300BRB.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/1300R.jpg": {
+    "webp": "/products/1300R.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/800BB-process.jpg": {
+    "webp": "/products/800BB-process.webp",
+    "width": 500,
+    "height": 500
+  },
+  "/products/800BB.jpg": {
+    "webp": "/products/800BB.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/800BBW.jpg": {
+    "webp": "/products/800BBW.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/800HBBB-process.jpg": {
+    "webp": "/products/800HBBB-process.webp",
+    "width": 500,
+    "height": 500
+  },
+  "/products/800HBBB.jpg": {
+    "webp": "/products/800HBBB.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/products/hero-application.jpg": {
+    "webp": "/products/hero-application.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/products/hero-chamfer.jpg": {
+    "webp": "/products/hero-chamfer.webp",
+    "width": 800,
+    "height": 800
+  },
+  "/products/hero-laser.jpg": {
+    "webp": "/products/hero-laser.webp",
+    "width": 800,
+    "height": 800
+  },
+  "/products/hero-machine.jpg": {
+    "webp": "/products/hero-machine.webp",
+    "width": 800,
+    "height": 800
+  },
+  "/selling/abrasive-surface.jpg": {
+    "webp": "/selling/abrasive-surface.webp",
+    "width": 697,
+    "height": 678
+  },
+  "/selling/aviation-connectors.jpg": {
+    "webp": "/selling/aviation-connectors.webp",
+    "width": 1200,
+    "height": 1600
+  },
+  "/selling/before-after-gears.jpg": {
+    "webp": "/selling/before-after-gears.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "/selling/before-after-holes.jpg": {
+    "webp": "/selling/before-after-holes.webp",
+    "width": 1441,
+    "height": 1080
+  },
+  "/selling/before-after-weld.jpg": {
+    "webp": "/selling/before-after-weld.webp",
+    "width": 1440,
+    "height": 1080
+  },
+  "/selling/conveyor-rollers.jpg": {
+    "webp": "/selling/conveyor-rollers.webp",
+    "width": 892,
+    "height": 1920
+  },
+  "/selling/dust-bellows-protection.jpg": {
+    "webp": "/selling/dust-bellows-protection.webp",
+    "width": 1200,
+    "height": 1600
+  },
+  "/selling/electrical-cabinet.jpg": {
+    "webp": "/selling/electrical-cabinet.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "/selling/image1.png": {
+    "webp": "/selling/image1.webp",
+    "width": 1706,
+    "height": 1279
+  },
+  "/selling/image10.jpeg": {
+    "webp": "/selling/image10.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/selling/image11.jpeg": {
+    "webp": "/selling/image11.webp",
+    "width": 669,
+    "height": 604
+  },
+  "/selling/image12.png": {
+    "webp": "/selling/image12.webp",
+    "width": 1279,
+    "height": 1706
+  },
+  "/selling/image13.jpeg": {
+    "webp": "/selling/image13.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/selling/image14.jpeg": {
+    "webp": "/selling/image14.webp",
+    "width": 1280,
+    "height": 1707
+  },
+  "/selling/image15.jpeg": {
+    "webp": "/selling/image15.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/selling/image16.jpeg": {
+    "webp": "/selling/image16.webp",
+    "width": 1511,
+    "height": 734
+  },
+  "/selling/image17.jpeg": {
+    "webp": "/selling/image17.webp",
+    "width": 892,
+    "height": 1920
+  },
+  "/selling/image18.jpeg": {
+    "webp": "/selling/image18.webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "/selling/image19.jpeg": {
+    "webp": "/selling/image19.webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "/selling/image2.jpeg": {
+    "webp": "/selling/image2.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/selling/image20.jpeg": {
+    "webp": "/selling/image20.webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "/selling/image21.jpeg": {
+    "webp": "/selling/image21.webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "/selling/image22.jpeg": {
+    "webp": "/selling/image22.webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "/selling/image23.jpeg": {
+    "webp": "/selling/image23.webp",
+    "width": 1441,
+    "height": 1080
+  },
+  "/selling/image24.jpeg": {
+    "webp": "/selling/image24.webp",
+    "width": 1440,
+    "height": 1080
+  },
+  "/selling/image25.jpeg": {
+    "webp": "/selling/image25.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/selling/image3.png": {
+    "webp": "/selling/image3.webp",
+    "width": 1279,
+    "height": 1706
+  },
+  "/selling/image4.png": {
+    "webp": "/selling/image4.webp",
+    "width": 1279,
+    "height": 1706
+  },
+  "/selling/image5.jpeg": {
+    "webp": "/selling/image5.webp",
+    "width": 859,
+    "height": 610
+  },
+  "/selling/image6.jpeg": {
+    "webp": "/selling/image6.webp",
+    "width": 669,
+    "height": 769
+  },
+  "/selling/image7.jpeg": {
+    "webp": "/selling/image7.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/selling/image8.jpeg": {
+    "webp": "/selling/image8.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/selling/image9.jpeg": {
+    "webp": "/selling/image9.webp",
+    "width": 678,
+    "height": 697
+  },
+  "/selling/infeed-safety.jpg": {
+    "webp": "/selling/infeed-safety.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "/selling/machine-1600brbp-blue.jpg": {
+    "webp": "/selling/machine-1600brbp-blue.webp",
+    "width": 1600,
+    "height": 1199
+  },
+  "/selling/machine-1600brbp.jpg": {
+    "webp": "/selling/machine-1600brbp.webp",
+    "width": 1600,
+    "height": 1199
+  },
+  "/selling/machine-feet.jpg": {
+    "webp": "/selling/machine-feet.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "/selling/machine-studio-1000bbr.jpg": {
+    "webp": "/selling/machine-studio-1000bbr.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "/selling/machine-with-dust.jpg": {
+    "webp": "/selling/machine-with-dust.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "/selling/manual-and-machine.jpg": {
+    "webp": "/selling/manual-and-machine.webp",
+    "width": 1280,
+    "height": 1707
+  },
+  "/selling/precision-adjustment.jpg": {
+    "webp": "/selling/precision-adjustment.webp",
+    "width": 1511,
+    "height": 734
+  },
+  "/selling/pressure-alarm.jpg": {
+    "webp": "/selling/pressure-alarm.webp",
+    "width": 859,
+    "height": 610
+  },
+  "/selling/servo-drive-chain.jpg": {
+    "webp": "/selling/servo-drive-chain.webp",
+    "width": 669,
+    "height": 604
+  },
+  "/selling/vacuum-dust-system.jpg": {
+    "webp": "/selling/vacuum-dust-system.webp",
+    "width": 1279,
+    "height": 1706
+  },
+  "/selling/wet-dust-collector.jpg": {
+    "webp": "/selling/wet-dust-collector.webp",
+    "width": 1279,
+    "height": 1706
+  }
+}

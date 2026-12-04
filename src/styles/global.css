@@ -57,6 +57,11 @@ img {
   display: block;
 }
 
+/* Keep existing img rules working when wrapped for WebP. */
+picture {
+  display: contents;
+}
+
 a {
   color: inherit;
   text-decoration: none;

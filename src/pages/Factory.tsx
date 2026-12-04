@@ -1,3 +1,4 @@
+import { OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 
 const factoryShots = [
@@ -51,7 +52,7 @@ export function Factory() {
           <div className="gallery">
             {factoryShots.map((shot) => (
               <figure key={shot.src}>
-                <img src={shot.src} alt={shot.caption} loading="lazy" />
+                <OptimizedImage src={shot.src} alt={shot.caption} />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
             ))}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { applications } from '../data/applications'
 
@@ -27,7 +28,7 @@ export function Applications() {
             <article className="split" key={app.id} id={app.id}>
               {index % 2 === 0 ? (
                 <>
-                  <img src={`${app.image}?v=7`} alt={app.title} loading="lazy" />
+                  <OptimizedImage src={app.image} alt={app.title} />
                   <div>
                     <div className="eyebrow">Recommend {app.recommend}</div>
                     <h2 style={{ fontSize: 'clamp(1.9rem, 3vw, 2.6rem)', textTransform: 'uppercase', marginTop: '0.7rem' }}>
@@ -55,7 +56,7 @@ export function Applications() {
                       </Link>
                     </div>
                   </div>
-                  <img src={`${app.image}?v=7`} alt={app.title} loading="lazy" />
+                  <OptimizedImage src={app.image} alt={app.title} />
                 </>
               )}
             </article>

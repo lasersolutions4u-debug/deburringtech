@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { Reveal } from '../components/Reveal'
 import {
@@ -44,7 +45,7 @@ export function Advantages() {
               <Reveal key={item.title} delay={i * 60}>
                 <article className="product-card">
                   <figure>
-                    <img src={`${item.image}?v=orient1`} alt={item.title} loading="lazy" />
+                    <OptimizedImage src={item.image} alt={item.title} />
                   </figure>
                   <div className="body">
                     <h3>{item.title}</h3>
@@ -74,11 +75,11 @@ export function Advantages() {
                         ))}
                       </ul>
                     </div>
-                    <img src={`${item.image}?v=orient1`} alt={item.title} loading="lazy" />
+                    <OptimizedImage src={item.image} alt={item.title} />
                   </>
                 ) : (
                   <>
-                    <img src={`${item.image}?v=orient1`} alt={item.title} loading="lazy" />
+                    <OptimizedImage src={item.image} alt={item.title} />
                     <div>
                       <div className="eyebrow">{item.number}</div>
                       <h2 className="section-title">{item.title}</h2>
@@ -139,7 +140,7 @@ export function Advantages() {
           <div className="gallery">
             {beforeAfter.map((shot) => (
               <figure key={shot.src}>
-                <img src={`${shot.src}?v=orient1`} alt={shot.caption} loading="lazy" />
+                <OptimizedImage src={shot.src} alt={shot.caption} />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
             ))}
@@ -158,7 +159,7 @@ export function Advantages() {
           <div className="gallery">
             {detailGallery.map((shot) => (
               <figure key={shot.src}>
-                <img src={`${shot.src}?v=orient1`} alt={shot.caption} loading="lazy" />
+                <OptimizedImage src={shot.src} alt={shot.caption} />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
             ))}

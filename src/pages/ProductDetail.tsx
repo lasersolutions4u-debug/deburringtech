@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { JsonLd } from '../components/JsonLd'
+import { OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import {
   bbPowerByWidth,
@@ -60,7 +61,7 @@ export function ProductDetail() {
 
       <section className="section">
         <div className="container split">
-          <img src={series.image} alt={`${series.code} machine`} />
+          <OptimizedImage src={series.image} alt={`${series.code} machine`} />
           <div>
             <div className="eyebrow">Fit</div>
             <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', textTransform: 'uppercase', marginTop: '0.7rem' }}>
@@ -95,6 +96,57 @@ export function ProductDetail() {
         </div>
       </section>
 
+      {series.detail?.length ? (
+        <section className="section band">
+          <div className="container" style={{ maxWidth: '48rem' }}>
+            <div className="eyebrow">Process notes</div>
+            <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', textTransform: 'uppercase', marginTop: '0.7rem' }}>
+              How buyers use {series.code}
+            </h2>
+            {series.detail.map((para) => (
+              <p key={para.slice(0, 48)} className="section-copy" style={{ marginTop: '1rem' }}>
+                {para}
+              </p>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {series.compareWith?.length ? (
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <div className="eyebrow">Compare</div>
+              <h2>Vs nearby series</h2>
+              <p>Use this when the RFQ sits between two codes — station order matters more than the highest model number.</p>
+            </div>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Series</th>
+                    <th>When to choose which</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {series.compareWith.map((row) => (
+                    <tr key={row.series}>
+                      <td>{row.series}</td>
+                      <td>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="btn-group" style={{ marginTop: '1.25rem' }}>
+              <Link to="/guides/choose-series" className="btn btn-ghost">
+                Full series picker
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {series.processImage ? (
         <section className="section band">
           <div className="container split">
@@ -108,7 +160,7 @@ export function ProductDetail() {
                 with the max grinding width (example: 1000BBR = 1000 mm, dual belt + rounding).
               </p>
             </div>
-            <img src={series.processImage} alt={`${series.code} process diagram`} loading="lazy" />
+            <OptimizedImage src={series.processImage} alt={`${series.code} process diagram`} />
           </div>
         </section>
       ) : null}
@@ -123,7 +175,7 @@ export function ProductDetail() {
             {series.models.map((m) => (
               <article className="product-card" key={m.model}>
                 <figure>
-                  <img src={m.image} alt={m.model} loading="lazy" />
+                  <OptimizedImage src={m.image} alt={m.model} />
                 </figure>
                 <div className="body">
                   <div className="code">{series.code}</div>
@@ -219,6 +271,30 @@ export function ProductDetail() {
           ) : null}
         </div>
       </section>
+
+      {series.faqs?.length ? (
+        <section className="section band">
+          <div className="container">
+            <div className="section-head">
+              <div className="eyebrow">FAQ</div>
+              <h2>{series.code} questions</h2>
+            </div>
+            <div className="faq-list">
+              {series.faqs.map((item) => (
+                <details className="faq-item" key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+            <div className="btn-group" style={{ marginTop: '1.5rem' }}>
+              <Link to="/contact" className="btn btn-primary">
+                Ask sales about {series.code}
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
     </>
   )
 }

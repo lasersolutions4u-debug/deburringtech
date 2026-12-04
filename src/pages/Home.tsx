@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { ProductCard } from '../components/ProductCard'
 import { Reveal } from '../components/Reveal'
@@ -18,10 +19,10 @@ export function Home() {
 
       <section className="hero">
         <div className="hero-media" aria-hidden>
-          <img
-            src="/products/hero-application.jpg?v=5"
+          <OptimizedImage
+            src="/products/hero-application.jpg"
             alt="Laser cutting sheet metal — typical upstream process for EUCHIO deburring"
-            fetchPriority="high"
+            priority
           />
         </div>
         <div className="hero-shell">
@@ -120,10 +121,9 @@ export function Home() {
                   </Link>
                 </div>
               </div>
-              <img
-                src="/factory/IMG_20261017_114839.jpg?v=1"
+              <OptimizedImage
+                src="/factory/IMG_20261017_114839.jpg"
                 alt="EUCHIO deburring machine on the Jinan factory floor"
-                loading="lazy"
               />
             </div>
           </Reveal>
@@ -144,7 +144,7 @@ export function Home() {
               <Reveal key={app.id} delay={i * 70}>
                 <Link to={`/applications#${app.id}`} className="product-card">
                   <figure>
-                    <img src={`${app.image}?v=7`} alt={app.title} loading="lazy" />
+                    <OptimizedImage src={app.image} alt={app.title} />
                   </figure>
                   <div className="body">
                     <div className="code">Recommend {app.recommend}</div>
