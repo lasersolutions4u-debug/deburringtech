@@ -14,9 +14,10 @@ def make_ring(size: int, dark_bg: bool = False) -> Image.Image:
     img = Image.new("RGBA", (s, s), bg)
     draw = ImageDraw.Draw(img)
 
-    pad = int(s * 0.125)
+    # Extra padding so the ring never kisses the tab crop edge.
+    pad = int(s * 0.18)
     outer = s - pad
-    stroke = int((outer - pad) * 0.31)
+    stroke = int((outer - pad) * 0.28)
     bbox = [pad, pad, outer - 1, outer - 1]
     draw.ellipse(bbox, fill=RED)
 
@@ -36,18 +37,6 @@ def main() -> None:
     for size, name in [(180, "mark-180.png"), (512, "mark-512.png")]:
         make_ring(size, dark_bg=True).save(OUT / name, optimize=True)
         print("wrote", name)
-
-    for name in ["mark-16.png", "mark-32.png", "mark-64.png", "mark-180.png", "mark-512.png"]:
-        im = Image.open(OUT / name).convert("RGBA")
-        w, h = im.size
-        corners = [
-            im.getpixel((0, 0)),
-            im.getpixel((w - 1, 0)),
-            im.getpixel((0, h - 1)),
-            im.getpixel((w - 1, h - 1)),
-            im.getpixel((w // 2, h // 2)),
-        ]
-        print(name, im.size, "corners+center", corners)
 
 
 if __name__ == "__main__":
