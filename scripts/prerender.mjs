@@ -31,8 +31,11 @@ function outPathForRoute(route) {
 
 function absoluteUrl(pathOrUrl = '/') {
   if (pathOrUrl.startsWith('http')) return pathOrUrl
-  const normalized = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`
-  return `${origin}${normalized === '/' ? '/' : normalized}`
+  let normalized = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`
+  if (normalized === '/') return `${origin}/`
+  if (/\.[a-zA-Z0-9]+$/.test(normalized)) return `${origin}${normalized}`
+  if (!normalized.endsWith('/')) normalized += '/'
+  return `${origin}${normalized}`
 }
 
 function applyHead(html, meta) {
