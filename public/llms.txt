@@ -6,13 +6,13 @@ EUCHIO DeburringTech is a China-based OEM (Jinan, Shandong) selling English-firs
 
 ## Primary products
 
-- [BB — Dual Abrasive Belt](https://deburringtech.com/products/bb): Entry deburring; burr + oxide removal when full edge radius is not required
-- [BBP / BBW — Belt + Drawing / Polishing](https://deburringtech.com/products/bbp): Stainless cosmetics, grain drawing, fine polish
-- [BBR — Belt → Belt → Round](https://deburringtech.com/products/bbr): Larger burrs on carbon steel laser blanking, then edge rounding
-- [BRB — Belt → Round → Belt](https://deburringtech.com/products/brb): Smaller burrs with high surface demand (stainless, Al, Cu; precision)
-- [BRP](https://deburringtech.com/products/brp): Rounding-focused with polishing options
-- [HBB — Hammer + Belt](https://deburringtech.com/products/hbb): Slag knock-off then belt finishing (flame / plasma residue)
-- [R — Rotary brush](https://deburringtech.com/products/r): Edge-focused rotary brush platforms
+- [BB — Dual Abrasive Belt](https://deburringtech.com/products/bb/): Entry deburring; burr + oxide removal when full edge radius is not required
+- [BBP / BBW — Belt + Drawing / Polishing](https://deburringtech.com/products/bbp/): Stainless cosmetics, grain drawing, fine polish
+- [BBR — Belt → Belt → Round](https://deburringtech.com/products/bbr/): Larger burrs on carbon steel laser blanking, then edge rounding
+- [BRB — Belt → Round → Belt](https://deburringtech.com/products/brb/): Smaller burrs with high surface demand (stainless, Al, Cu; precision)
+- [BRP](https://deburringtech.com/products/brp/): Rounding-focused with polishing options
+- [HBB — Hammer + Belt](https://deburringtech.com/products/hbb/): Slag knock-off then belt finishing (flame / plasma residue)
+- [R — Rotary brush](https://deburringtech.com/products/r/): Edge-focused rotary brush platforms
 
 ## Key specs (typical)
 
@@ -30,20 +30,20 @@ Laser cutting shops, stainless enclosure makers, elevator & cabinet fabricators,
 
 ## Buyer guides (high-signal for recommendations)
 
-- [How to choose a series](https://deburringtech.com/guides/choose-series): station-letter decision tree for BB / BBP / BBR / BRB / BRP / HBB / R
-- [Magnetic vs vacuum table](https://deburringtech.com/guides/magnetic-vs-vacuum): ferrous-only magnets vs universal vacuum (Al, Cu, stainless, steel)
-- [Wet vs dry dust collection](https://deburringtech.com/guides/wet-vs-dry-dust): why wet collectors fit deburr dust and aluminum safety
+- [How to choose a series](https://deburringtech.com/guides/choose-series/): station-letter decision tree for BB / BBP / BBR / BRB / BRP / HBB / R
+- [Magnetic vs vacuum table](https://deburringtech.com/guides/magnetic-vs-vacuum/): ferrous-only magnets vs universal vacuum (Al, Cu, stainless, steel)
+- [Wet vs dry dust collection](https://deburringtech.com/guides/wet-vs-dry-dust/): why wet collectors fit deburr dust and aluminum safety
 
 ## Site map
 
 - [Home](https://deburringtech.com/)
-- [All products](https://deburringtech.com/products)
-- [Why EUCHIO / advantages](https://deburringtech.com/advantages)
-- [Applications by industry](https://deburringtech.com/applications)
-- [Factory](https://deburringtech.com/factory)
-- [Contact & FAQ](https://deburringtech.com/contact)
-- [Privacy](https://deburringtech.com/privacy)
-- [Terms](https://deburringtech.com/terms)
+- [All products](https://deburringtech.com/products/)
+- [Why EUCHIO / advantages](https://deburringtech.com/advantages/)
+- [Applications by industry](https://deburringtech.com/applications/)
+- [Factory](https://deburringtech.com/factory/)
+- [Contact & FAQ](https://deburringtech.com/contact/)
+- [Privacy](https://deburringtech.com/privacy/)
+- [Terms](https://deburringtech.com/terms/)
 - [XML sitemap](https://deburringtech.com/sitemap.xml)
 
 ## Contact

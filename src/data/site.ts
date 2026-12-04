@@ -12,10 +12,15 @@ export const site = {
   locale: 'en_US',
 } as const
 
+/** Canonical page URLs use a trailing slash to match Cloudflare Pages directory routes. */
 export const absoluteUrl = (path = '/') => {
   if (path.startsWith('http')) return path
-  const normalized = path.startsWith('/') ? path : `/${path}`
-  return `${site.origin}${normalized === '/' ? '/' : normalized}`
+  let normalized = path.startsWith('/') ? path : `/${path}`
+  if (normalized === '/') return `${site.origin}/`
+  // Keep asset/file URLs unchanged (logo, images, xml, txt, etc.).
+  if (/\.[a-zA-Z0-9]+$/.test(normalized)) return `${site.origin}${normalized}`
+  if (!normalized.endsWith('/')) normalized += '/'
+  return `${site.origin}${normalized}`
 }
 
 export const whatsappLink = `https://wa.me/${site.whatsapp.replace(/\D/g, '')}`
