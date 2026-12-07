@@ -8,7 +8,7 @@ export const organizationSchema = {
   name: `${site.brand} ${site.productLine}`,
   alternateName: [site.brand, site.productLine, 'Deburring Tech'],
   url: site.origin,
-  logo: absoluteUrl('/brand/mark-512.png'),
+  logo: absoluteUrl('/brand/icon-512.png'),
   email: site.email,
   telephone: site.whatsappDisplay,
   address: {
