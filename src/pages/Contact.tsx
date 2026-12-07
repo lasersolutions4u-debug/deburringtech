@@ -4,6 +4,7 @@ import { JsonLd } from '../components/JsonLd'
 import { PageMeta } from '../components/PageMeta'
 import { faqs } from '../data/faq'
 import { faqPageSchema } from '../data/schema'
+import { reportContactConversion } from '../lib/ads'
 import { mailtoLink, site, whatsappLink } from '../data/site'
 
 const faqSchema = faqPageSchema()
@@ -95,6 +96,7 @@ export function Contact() {
         return
       }
 
+      reportContactConversion()
       setStatus('sent')
       form.reset()
       setErrors({})
