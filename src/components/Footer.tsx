@@ -43,7 +43,7 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {site.brand} · {site.domain}
+            {site.brand} · {site.domain}
           </span>
           <span>
             <Link to="/privacy">Privacy</Link>
