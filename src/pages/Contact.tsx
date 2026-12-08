@@ -8,7 +8,7 @@ import { reportContactConversion } from '../lib/ads'
 import { mailtoLink, site, whatsappLink } from '../data/site'
 
 const faqSchema = faqPageSchema()
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${site.email}`
+const CONTACT_API = '/api/contact'
 
 type FieldErrors = Partial<Record<'name' | 'email' | 'series' | 'message', string>>
 
@@ -52,7 +52,7 @@ export function Contact() {
 
     setStatus('sending')
     try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      const res = await fetch(CONTACT_API, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -65,32 +65,25 @@ export function Contact() {
           series,
           material,
           message,
-          _subject: `Deburring inquiry — ${company || name}`,
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: email,
+          website: '',
         }),
       })
 
       const payload = (await res.json().catch(() => ({}))) as {
-        success?: string | boolean
-        message?: string
+        ok?: boolean
         error?: string
+        errors?: FieldErrors
       }
 
-      const ok =
-        res.ok &&
-        (payload.success === true ||
-          payload.success === 'true' ||
-          String(payload.message || '')
-            .toLowerCase()
-            .includes('sent'))
+      if (payload.errors) {
+        setErrors(payload.errors)
+        setStatus('idle')
+        return
+      }
 
-      if (!ok) {
+      if (!res.ok || !payload.ok) {
         setFormError(
-          payload.message ||
-            payload.error ||
-            `Could not send. Please email ${site.email} or use WhatsApp.`,
+          payload.error || `Could not send. Please email ${site.email} or use WhatsApp.`,
         )
         setStatus('error')
         return
@@ -230,8 +223,8 @@ export function Contact() {
 
             {status === 'sent' ? (
               <p className="form-note form-note-ok">
-                Inquiry queued for {site.email}. If this is the first submission, open that inbox and
-                confirm the FormSubmit activation email once — then future inquiries arrive normally.
+                Thanks — your inquiry was sent to {site.email}. We will reply with a series and
+                configuration recommendation.
               </p>
             ) : null}
             {status === 'error' && formError ? <p className="form-note form-note-err">{formError}</p> : null}
