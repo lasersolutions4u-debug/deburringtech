@@ -94,42 +94,55 @@ async function sendViaWeb3Forms(env, fields) {
 }
 
 async function sendViaFormSubmit(fields) {
-  const res = await fetch(`https://formsubmit.co/ajax/${TO}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({
-      name: fields.name,
-      company: fields.company,
-      email: fields.email,
-      series: fields.series,
-      material: fields.material,
-      message: fields.message,
-      _subject: `Deburring inquiry — ${fields.company || fields.name}`,
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: fields.email,
-    }),
-  })
-  const payload = await res.json().catch(() => ({}))
-  const ok =
-    res.ok &&
-    (payload.success === true ||
-      payload.success === 'true' ||
-      String(payload.message || '')
-        .toLowerCase()
-        .includes('sent'))
-  if (!ok) {
-    console.error('FormSubmit error', res.status, payload)
-    return {
-      ok: false,
-      status: res.status >= 500 ? 502 : 400,
-      error: payload.message || payload.error || `FormSubmit unavailable (${res.status}).`,
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 8000)
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${TO}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      signal: controller.signal,
+      body: JSON.stringify({
+        name: fields.name,
+        company: fields.company,
+        email: fields.email,
+        series: fields.series,
+        material: fields.material,
+        message: fields.message,
+        _subject: `Deburring inquiry — ${fields.company || fields.name}`,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: fields.email,
+      }),
+    })
+    const raw = await res.text()
+    let payload = {}
+    try {
+      payload = JSON.parse(raw)
+    } catch {
+      payload = { message: raw.slice(0, 200) }
     }
+    const ok =
+      res.ok &&
+      (payload.success === true ||
+        payload.success === 'true' ||
+        String(payload.message || '')
+          .toLowerCase()
+          .includes('sent'))
+    if (!ok) {
+      console.error('FormSubmit error', res.status, payload)
+      return {
+        ok: false,
+        status: 502,
+        error: 'Form email service is temporarily down. Please use WhatsApp or email us directly.',
+      }
+    }
+    return { ok: true, via: 'formsubmit' }
+  } finally {
+    clearTimeout(timer)
   }
-  return { ok: true, via: 'formsubmit' }
 }
 
 export async function onRequestPost({ request, env }) {
@@ -161,25 +174,34 @@ export async function onRequestPost({ request, env }) {
   if (fields.message.length < 10) errors.message = 'Please add a short message (at least 10 characters).'
   if (Object.keys(errors).length) return json(400, { ok: false, errors })
 
-  let result
-  if (env.RESEND_API_KEY) {
-    result = await sendViaResend(env, fields)
-  } else if (env.WEB3FORMS_ACCESS_KEY) {
-    result = await sendViaWeb3Forms(env, fields)
-  } else {
-    result = await sendViaFormSubmit(fields)
-  }
+  try {
+    let result
+    if (env.RESEND_API_KEY) {
+      result = await sendViaResend(env, fields)
+    } else if (env.WEB3FORMS_ACCESS_KEY) {
+      result = await sendViaWeb3Forms(env, fields)
+    } else {
+      // FormSubmit is currently unreliable (Cloudflare 521). Prefer configured providers.
+      result = await sendViaFormSubmit(fields)
+    }
 
-  if (!result.ok) {
-    return json(result.status || 502, {
+    if (!result.ok) {
+      return json(result.status || 502, {
+        ok: false,
+        error:
+          result.error ||
+          'Could not send right now. Please email sales@deburringtech.com or use WhatsApp.',
+      })
+    }
+
+    return json(200, { ok: true, via: result.via })
+  } catch (err) {
+    console.error('contact api failure', err)
+    return json(502, {
       ok: false,
-      error:
-        result.error ||
-        'Could not send right now. Please email sales@deburringtech.com or use WhatsApp.',
+      error: 'Could not send right now. Please email sales@deburringtech.com or use WhatsApp.',
     })
   }
-
-  return json(200, { ok: true, via: result.via })
 }
 
 export async function onRequest() {
