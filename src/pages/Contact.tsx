@@ -5,10 +5,10 @@ import { PageMeta } from '../components/PageMeta'
 import { faqs } from '../data/faq'
 import { faqPageSchema } from '../data/schema'
 import { reportContactConversion } from '../lib/ads'
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from '../lib/forms'
 import { mailtoLink, site, whatsappLink } from '../data/site'
 
 const faqSchema = faqPageSchema()
-const CONTACT_API = '/api/contact'
 
 type FieldErrors = Partial<Record<'name' | 'email' | 'series' | 'message', string>>
 
@@ -52,38 +52,35 @@ export function Contact() {
 
     setStatus('sending')
     try {
-      const res = await fetch(CONTACT_API, {
+      // Web3Forms free plan requires browser-side submit (server IPs are blocked).
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Deburring inquiry — ${company || name}`,
+          from_name: name,
           name,
-          company,
+          company: company || '—',
           email,
+          replyto: email,
           series,
-          material,
+          material: material || '—',
           message,
-          website: '',
         }),
       })
 
       const payload = (await res.json().catch(() => ({}))) as {
-        ok?: boolean
-        error?: string
-        errors?: FieldErrors
+        success?: boolean
+        message?: string
       }
 
-      if (payload.errors) {
-        setErrors(payload.errors)
-        setStatus('idle')
-        return
-      }
-
-      if (!res.ok || !payload.ok) {
+      if (!res.ok || payload.success !== true) {
         setFormError(
-          payload.error || `Could not send. Please email ${site.email} or use WhatsApp.`,
+          payload.message || `Could not send. Please email ${site.email} or use WhatsApp.`,
         )
         setStatus('error')
         return
