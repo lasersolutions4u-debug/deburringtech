@@ -473,5 +473,40 @@
     "webp": "/selling/wet-dust-collector.webp",
     "width": 1279,
     "height": 1706
+  },
+  "/factory/inspect-20261209-front.jpg": {
+    "webp": "/factory/inspect-20261209-front.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/inspect-20261209-side.jpg": {
+    "webp": "/factory/inspect-20261209-side.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/inspect-20261209-brushes.jpg": {
+    "webp": "/factory/inspect-20261209-brushes.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/inspect-20261209-exterior.jpg": {
+    "webp": "/factory/inspect-20261209-exterior.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/inspect-20261209-hall.jpg": {
+    "webp": "/factory/inspect-20261209-hall.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/inspect-20261209-infeed.jpg": {
+    "webp": "/factory/inspect-20261209-infeed.webp",
+    "width": 1920,
+    "height": 1440
+  },
+  "/factory/inspect-20261209-belts.jpg": {
+    "webp": "/factory/inspect-20261209-belts.webp",
+    "width": 1440,
+    "height": 1920
   }
 }

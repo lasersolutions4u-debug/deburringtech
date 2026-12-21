@@ -39,7 +39,7 @@ export function PageMeta({
   noindex = false,
 }: PageMetaProps) {
   useEffect(() => {
-    const fullTitle = `${title} | ${site.brand} · ${site.productLine}`
+    const fullTitle = `${title} | ${site.brand}`
     const desc =
       description ??
       'EUCHIO metal deburring machines for laser-cut sheet metal — belt, brush, and hammer-disk systems.'

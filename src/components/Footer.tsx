@@ -26,6 +26,7 @@ export function Footer() {
 
           <div className="footer-col">
             <h3>Guides</h3>
+            <Link to="/guides/laser-plasma-cut-parts">Laser and plasma cut parts</Link>
             <Link to="/guides/choose-series">Choose a series</Link>
             <Link to="/guides/magnetic-vs-vacuum">Magnetic vs vacuum</Link>
             <Link to="/guides/wet-vs-dry-dust">Wet vs dry dust</Link>

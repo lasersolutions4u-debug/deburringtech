@@ -37,6 +37,13 @@ export const sharedProcessSpecs = {
   chamferR: 'R ≤ 1 mm (brush stations)',
 } as const
 
+/** Browser title without the brand suffix. Kept at or under 51 characters. */
+export function seriesMetaTitle(series: Series) {
+  if (series.id === 'bbp') return 'BBP Deburring Machine — Belt and Polish'
+  if (series.id === 'bbr') return 'BBR Deburring Machine — Edge Rounding'
+  return `${series.code} Metal Deburring Machine — ${series.name}`
+}
+
 export const seriesList: Series[] = [
   {
     id: 'bb',

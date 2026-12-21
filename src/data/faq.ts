@@ -1,5 +1,29 @@
 export const faqs = [
   {
+    q: 'How quickly do you reply to a quote request?',
+    a: 'We reply within 24 hours with a series recommendation and a factory-direct quotation.',
+  },
+  {
+    q: 'What is the usual lead time?',
+    a: 'Typical lead time is 30–40 days after the configuration is confirmed.',
+  },
+  {
+    q: 'What does the warranty cover?',
+    a: 'The machine warranty is 12 months. Wear parts such as abrasive belts and brushes are not included.',
+  },
+  {
+    q: 'Can you build the machine for US voltage?',
+    a: 'Yes. Tell us the voltage and frequency at your plant. US voltage can be built to order.',
+  },
+  {
+    q: 'How do you ship, and how is the machine installed?',
+    a: 'Standard shipping is FOB or CIF. DDP door-to-door delivery is also available. The machine is built to plug into power and air, then run, and a detailed installation guide ships with it.',
+  },
+  {
+    q: 'Do you build sheet metal deburring machines for laser-cut stainless?',
+    a: 'Yes. These are flat-sheet machines for laser-cut and flame-cut plate, including stainless and carbon steel. Stations cover burr and oxide removal, edge rounding, slag, and optional polishing. They are not handheld tools, vibratory tumblers, or robotic cells.',
+  },
+  {
     q: 'What is the real difference between BRB and BBR?',
     a: 'B = abrasive belt, R = edge-rounding brushes. BRB is belt → round → belt — best for smaller burrs with high surface demands (stainless, aluminum, copper; precision / semiconductor). BBR is belt → belt → round — better for larger burrs on carbon steel laser blanking; light brush marks may remain on the face.',
   },

@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/brand/icon-32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/brand/icon-48.png" type="image/png" sizes="48x48" />
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" sizes="180x180" />
+    <link rel="icon" href="/brand/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" href="/brand/icon-32.png?v=2" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/brand/icon-48.png?v=2" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=2" sizes="180x180" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -40,16 +40,36 @@
       rel="stylesheet"
     />
     <title>EUCHIO · DeburringTech | Metal Deburring Machines</title>
-    <!-- Google tag (gtag.js) — Ads conversion container -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5DD2K8JG"></script>
+    <!-- Google tag (gtag.js) — Analytics G-C0LJYFXCZM and Ads AW-18574279538 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C0LJYFXCZM"></script>
     <script>
       window.dataLayer = window.dataLayer || []
       function gtag() {
         dataLayer.push(arguments)
       }
       gtag('js', new Date())
-      gtag('config', 'GTM-5DD2K8JG')
-      gtag('config', 'AW-18574279538')
+      gtag('config', 'G-C0LJYFXCZM')
+      gtag('config', 'AW-18574279538', { allow_enhanced_conversions: true })
+
+      document.addEventListener('click', function (event) {
+        var node = event.target
+        var link = node && node.closest ? node.closest('a') : null
+        if (!link) return
+        var href = link.getAttribute('href') || ''
+        if (href.indexOf('wa.me') !== -1) {
+          gtag('event', 'conversion', { send_to: 'AW-18574279538/x4i7CM6o8skdEPKG9JhF' })
+        } else if (href.indexOf('mailto:') === 0) {
+          gtag('event', 'conversion', { send_to: 'AW-18574279538/gH56CMuo8skdEPKG9JhF' })
+        }
+      })
+
+      document.addEventListener('change', function (event) {
+        var field = event.target
+        if (!field || !field.matches || !field.matches('[name="email"]')) return
+        var email = String(field.value || '').trim().toLowerCase()
+        if (!email) return
+        gtag('set', 'user_data', { email: email })
+      })
     </script>
     <script type="application/ld+json">
       {

@@ -19,6 +19,7 @@ const routes = [
   '/contact',
   '/guides/magnetic-vs-vacuum',
   '/guides/wet-vs-dry-dust',
+  '/guides/laser-plasma-cut-parts',
   '/guides/choose-series',
   '/privacy',
   '/terms',

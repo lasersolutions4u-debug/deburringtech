@@ -14,7 +14,7 @@ export function Advantages() {
   return (
     <>
       <PageMeta
-        title="Why EUCHIO Deburring Machines"
+        title="Advantages of EUCHIO Deburring Machines"
         description="EUCHIO machine advantages — rigid beds, safety interlocks, servo accuracy, tier-one brands, and wet dust collection."
         path="/advantages"
       />
@@ -165,8 +165,8 @@ export function Advantages() {
             ))}
           </div>
           <div className="btn-group" style={{ marginTop: '1.75rem' }}>
-            <Link to="/contact" className="btn btn-primary">
-              Request a quote
+            <Link to="/contact#quote" className="btn btn-primary">
+              Get a quote
             </Link>
             <Link to="/products" className="btn btn-ghost">
               Browse machines

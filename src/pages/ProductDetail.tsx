@@ -3,9 +3,11 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { JsonLd } from '../components/JsonLd'
 import { OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
+import { QuoteClose, quoteHref } from '../components/QuoteClose'
 import {
   bbPowerByWidth,
   getSeries,
+  seriesMetaTitle,
   sharedProcessSpecs,
 } from '../data/products'
 import { productSchema } from '../data/schema'
@@ -21,7 +23,7 @@ export function ProductDetail() {
   return (
     <>
       <PageMeta
-        title={`${series.code} Metal Deburring Machine — ${series.name}`}
+        title={seriesMetaTitle(series)}
         description={series.summary}
         path={`/products/${series.id}`}
         image={series.image}
@@ -49,8 +51,8 @@ export function ProductDetail() {
             ))}
           </div>
           <div className="btn-group">
-            <Link to="/contact" className="btn btn-primary">
-              Request this series
+            <Link to={quoteHref(series.code)} className="btn btn-primary">
+              Get a quote for {series.code}
             </Link>
             <Link to="/products" className="btn btn-ghost">
               All series
@@ -216,7 +218,10 @@ export function ProductDetail() {
                 </tr>
                 <tr>
                   <th>Voltage</th>
-                  <td>{sharedProcessSpecs.voltage}</td>
+                  <td>
+                    {sharedProcessSpecs.voltage} standard. US voltage available to order — send
+                    your plant voltage and frequency with the quote request.
+                  </td>
                 </tr>
                 <tr>
                   <th>Air</th>
@@ -287,14 +292,11 @@ export function ProductDetail() {
                 </details>
               ))}
             </div>
-            <div className="btn-group" style={{ marginTop: '1.5rem' }}>
-              <Link to="/contact" className="btn btn-primary">
-                Ask sales about {series.code}
-              </Link>
-            </div>
           </div>
         </section>
       ) : null}
+
+      <QuoteClose series={series.code} />
     </>
   )
 }

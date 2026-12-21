@@ -1,5 +1,6 @@
 import { PageMeta } from '../components/PageMeta'
 import { ProductCard } from '../components/ProductCard'
+import { QuoteClose } from '../components/QuoteClose'
 import { Reveal } from '../components/Reveal'
 import { gritGuide, platforms, seriesList } from '../data/products'
 
@@ -7,17 +8,19 @@ export function Products() {
   return (
     <>
       <PageMeta
-        title="Deburring Machine Series — BB, BBR, BRB, HBB"
-        description="EUCHIO metal deburring machine series: BB, BBP/BBW, BBR, BRB, BRP, HBB and rotary brush systems for laser-cut sheet metal."
+        title="Sheet Metal Deburring Machine Products"
+        description="EUCHIO sheet metal deburring machines and metal deburring equipment: belt, brush, and hammer-disk lines, widths 800–1600 mm."
         path="/products"
       />
       <section className="page-hero">
         <div className="container">
           <div className="eyebrow">Products</div>
-          <h1>Deburring machine series</h1>
+          <h1>Sheet metal deburring machines</h1>
           <p>
-            Station letters tell the story: B = abrasive belt, R = rotary edge brushes,
-            P / W = drawing or polishing brush, H = hammer disk for slag knock-off.
+            EUCHIO metal deburring equipment for laser-cut and flame-cut sheet. Working
+            widths are 800, 1000, 1300, and 1600 mm. Station letters tell the story: B =
+            abrasive belt, R = rotary edge brushes, P / W = drawing or polishing brush, H =
+            hammer disk for slag knock-off.
           </p>
         </div>
       </section>
@@ -122,6 +125,8 @@ export function Products() {
           </div>
         </div>
       </section>
+
+      <QuoteClose />
     </>
   )
 }

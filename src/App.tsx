@@ -5,6 +5,7 @@ import { Applications } from './pages/Applications'
 import { Contact } from './pages/Contact'
 import { Factory } from './pages/Factory'
 import { ChooseSeries } from './pages/guides/ChooseSeries'
+import { LaserPlasmaCutParts } from './pages/guides/LaserPlasmaCutParts'
 import { MagneticVsVacuum } from './pages/guides/MagneticVsVacuum'
 import { WetVsDryDust } from './pages/guides/WetVsDryDust'
 import { Home } from './pages/Home'
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="guides/magnetic-vs-vacuum" element={<MagneticVsVacuum />} />
         <Route path="guides/wet-vs-dry-dust" element={<WetVsDryDust />} />
+        <Route path="guides/laser-plasma-cut-parts" element={<LaserPlasmaCutParts />} />
         <Route path="guides/choose-series" element={<ChooseSeries />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="terms" element={<Terms />} />

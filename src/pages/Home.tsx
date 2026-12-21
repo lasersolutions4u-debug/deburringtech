@@ -5,7 +5,7 @@ import { ProductCard } from '../components/ProductCard'
 import { Reveal } from '../components/Reveal'
 import { applications } from '../data/applications'
 import { seriesList } from '../data/products'
-import { mailtoLink, site, whatsappLink } from '../data/site'
+import { whatsappLink } from '../data/site'
 
 export function Home() {
   return (
@@ -36,11 +36,11 @@ export function Home() {
               abrasive belts, rotary brushes, and hammer-disk slag knock-off.
             </p>
             <div className="btn-group">
-              <Link to="/products" className="btn btn-primary">
-                View machines
+              <Link to="/contact#quote" className="btn btn-primary">
+                Get a quote
               </Link>
-              <Link to="/contact" className="btn btn-ghost">
-                Talk to sales
+              <Link to="/products" className="btn btn-ghost">
+                View machines
               </Link>
             </div>
           </div>
@@ -120,10 +120,15 @@ export function Home() {
                     See advantages
                   </Link>
                 </div>
+                <p className="section-copy" style={{ marginTop: '1rem' }}>
+                  <Link to="/factory" style={{ color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '0.18em' }}>
+                    See the workshop
+                  </Link>
+                </p>
               </div>
               <OptimizedImage
-                src="/factory/IMG_20261017_114839.jpg"
-                alt="EUCHIO deburring machine on the Jinan factory floor"
+                src="/factory/inspect-20261209-front.jpg"
+                alt="EUCHIO deburring machine on the Jinan workshop floor"
               />
             </div>
           </Reveal>
@@ -168,18 +173,23 @@ export function Home() {
             </div>
           </Reveal>
           <div className="guide-link-grid">
-            <Link to="/guides/choose-series" className="guide-link">
+            <Link to="/guides/laser-plasma-cut-parts" className="guide-link">
               <span className="eyebrow">01</span>
+              <strong>Laser and plasma cut parts</strong>
+              <span>Burrs and oxide versus bottom slag</span>
+            </Link>
+            <Link to="/guides/choose-series" className="guide-link">
+              <span className="eyebrow">02</span>
               <strong>How to choose a series</strong>
               <span>BB, BBR, BRB, HBB — match stations to the part</span>
             </Link>
             <Link to="/guides/magnetic-vs-vacuum" className="guide-link">
-              <span className="eyebrow">02</span>
+              <span className="eyebrow">03</span>
               <strong>Magnetic vs vacuum table</strong>
               <span>Ferrous-only magnets or universal vacuum</span>
             </Link>
             <Link to="/guides/wet-vs-dry-dust" className="guide-link">
-              <span className="eyebrow">03</span>
+              <span className="eyebrow">04</span>
               <strong>Wet vs dry dust collection</strong>
               <span>Why wet wins for deburr dust and aluminum</span>
             </Link>
@@ -193,13 +203,13 @@ export function Home() {
             <div className="eyebrow">Next step</div>
             <h2 className="section-title">Send the part. Get the process.</h2>
             <p className="section-copy">
-              Share material, cutting method, before/after targets, and we recommend series,
-              grit, and magnetic vs vacuum — from {site.address}.
+              Name and email are enough. We reply within 24 hours with a series recommendation
+              and a factory-direct price. Typical lead time is 30–40 days.
             </p>
             <div className="btn-group">
-              <a className="btn btn-primary" href={mailtoLink}>
-                Email {site.email}
-              </a>
+              <Link to="/contact#quote" className="btn btn-primary">
+                Get a quote
+              </Link>
               <a className="btn btn-ghost" href={whatsappLink} target="_blank" rel="noreferrer">
                 WhatsApp
               </a>

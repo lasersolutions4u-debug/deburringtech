@@ -1,4 +1,4 @@
-import { seriesList } from './products'
+import { seriesList, seriesMetaTitle } from './products'
 import { site } from './site'
 
 export type RouteMeta = {
@@ -8,7 +8,7 @@ export type RouteMeta = {
   image?: string
 }
 
-const brandSuffix = `| ${site.brand} · ${site.productLine}`
+const brandSuffix = `| ${site.brand}`
 
 export const routeMetaList: RouteMeta[] = [
   {
@@ -20,19 +20,19 @@ export const routeMetaList: RouteMeta[] = [
   },
   {
     path: '/products',
-    title: `Deburring Machine Series — BB, BBR, BRB, HBB ${brandSuffix}`,
+    title: `Sheet Metal Deburring Machine Products ${brandSuffix}`,
     description:
-      'EUCHIO metal deburring machine series: BB, BBP/BBW, BBR, BRB, BRP, HBB and rotary brush systems for laser-cut sheet metal.',
+      'EUCHIO sheet metal deburring machines and metal deburring equipment: belt, brush, and hammer-disk lines, widths 800–1600 mm.',
   },
   ...seriesList.map((s) => ({
     path: `/products/${s.id}`,
-    title: `${s.code} Metal Deburring Machine — ${s.name} ${brandSuffix}`,
+    title: `${seriesMetaTitle(s)} ${brandSuffix}`,
     description: s.summary,
     image: s.image,
   })),
   {
     path: '/advantages',
-    title: `Why EUCHIO Deburring Machines ${brandSuffix}`,
+    title: `Advantages of EUCHIO Deburring Machines ${brandSuffix}`,
     description:
       'EUCHIO machine advantages — rigid beds, safety interlocks, servo accuracy, tier-one brands, and wet dust collection.',
   },
@@ -44,14 +44,21 @@ export const routeMetaList: RouteMeta[] = [
   },
   {
     path: '/factory',
-    title: `EUCHIO Factory — Jinan, Shandong ${brandSuffix}`,
-    description: 'EUCHIO production in Jinan, Shandong — order-specific builds with export documentation.',
+    title: `Deburring Machine Manufacturer — Factory ${brandSuffix}`,
+    description:
+      'EUCHIO manufactures deburring machines in Jinan: belt, brush, and hammer-disk lines, widths 800–1600 mm, built to order and inspected before export.',
   },
   {
     path: '/contact',
-    title: `Contact & Quote — Metal Deburring Machines ${brandSuffix}`,
+    title: `Get a Deburring Machine Quote ${brandSuffix}`,
     description:
-      'Request a quote for EUCHIO metal deburring machines. Email sales@deburringtech.com or WhatsApp +86 186 1558 4502.',
+      'Request a quote for a sheet metal deburring machine. Reply within 24 hours. Lead time 30–40 days. US voltage, FOB, CIF, or DDP.',
+  },
+  {
+    path: '/guides/laser-plasma-cut-parts',
+    title: `Deburring Laser and Plasma Cut Parts ${brandSuffix}`,
+    description:
+      'How EUCHIO deburrs laser-cut burrs and oxide versus plasma or flame-cut slag: belt, brush, and hammer-disk stations, widths 800–1600 mm.',
   },
   {
     path: '/guides/choose-series',
@@ -73,12 +80,12 @@ export const routeMetaList: RouteMeta[] = [
   },
   {
     path: '/privacy',
-    title: `Privacy Policy ${brandSuffix}`,
+    title: `Privacy Policy for DeburringTech Inquiries ${brandSuffix}`,
     description: `How ${site.brand} DeburringTech handles inquiry and contact data.`,
   },
   {
     path: '/terms',
-    title: `Terms of Use ${brandSuffix}`,
+    title: `Terms of Use for DeburringTech Inquiries ${brandSuffix}`,
     description: `Website terms for ${site.brand} DeburringTech product information and inquiries.`,
   },
 ]

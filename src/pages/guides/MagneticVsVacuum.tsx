@@ -105,8 +105,8 @@ export function MagneticVsVacuum() {
           </p>
 
           <div className="btn-group" style={{ marginTop: '1.75rem' }}>
-            <Link to="/contact" className="btn btn-primary">
-              Ask which table fits your parts
+            <Link to="/contact#quote" className="btn btn-primary">
+              Get a quote
             </Link>
             <Link to="/guides/wet-vs-dry-dust" className="btn btn-ghost">
               Next: wet vs dry dust

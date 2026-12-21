@@ -40,7 +40,8 @@ export function ChooseSeries() {
           <ol>
             <li>
               <strong>Measure the burr and slag.</strong> Tall slag or flame residue points to
-              hammer-disk (H) first. Fine laser burrs often start with belts.
+              hammer-disk (H) first. Fine laser burrs often start with belts. See{' '}
+              <Link to="/guides/laser-plasma-cut-parts">laser and plasma cut parts</Link>.
             </li>
             <li>
               <strong>Name the finish.</strong> “No sharp edges” can be belt-only. Cosmetic stainless
@@ -93,11 +94,11 @@ export function ChooseSeries() {
           </p>
 
           <div className="btn-group" style={{ marginTop: '1.75rem' }}>
-            <Link to="/products" className="btn btn-primary">
-              Browse all series
+            <Link to="/contact#quote" className="btn btn-primary">
+              Get a quote
             </Link>
-            <Link to="/contact" className="btn btn-ghost">
-              Send part photos for a pick
+            <Link to="/products" className="btn btn-ghost">
+              Browse all series
             </Link>
           </div>
         </div>

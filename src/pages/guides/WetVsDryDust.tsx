@@ -102,8 +102,8 @@ export function WetVsDryDust() {
           </p>
 
           <div className="btn-group" style={{ marginTop: '1.75rem' }}>
-            <Link to="/contact" className="btn btn-primary">
-              Get a dust + machine quote
+            <Link to="/contact#quote" className="btn btn-primary">
+              Get a quote
             </Link>
             <Link to="/guides/magnetic-vs-vacuum" className="btn btn-ghost">
               Magnetic vs vacuum tables

@@ -39,13 +39,13 @@ export function Header() {
               {item.label}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn btn-primary nav-cta-mobile" onClick={() => setOpen(false)}>
-            Request quote
+          <Link to="/contact#quote" className="btn btn-primary nav-cta-mobile" onClick={() => setOpen(false)}>
+            Get a quote
           </Link>
         </nav>
 
-        <Link to="/contact" className="btn btn-primary header-cta">
-          Request quote
+        <Link to="/contact#quote" className="btn btn-primary header-cta">
+          Get a quote
         </Link>
 
         <button

@@ -78,8 +78,8 @@ export function Applications() {
             <li>Target after photos (radius, grain, polish)</li>
           </ul>
           <div className="btn-group" style={{ marginTop: '0.5rem' }}>
-            <Link to="/contact" className="btn btn-primary">
-              Start a quote
+            <Link to="/contact#quote" className="btn btn-primary">
+              Get a quote
             </Link>
           </div>
         </div>

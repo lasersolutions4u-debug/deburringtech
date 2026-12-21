@@ -21,7 +21,7 @@ EUCHIO DeburringTech is a China-based OEM (Jinan, Shandong) selling English-firs
 - Edge radius target: R ≤ 1 mm (brush stations)
 - Table height repeatability: down to 0.01 mm (servo)
 - Feed: ~1–5 m/min; belt speed ~5–13 m/s (VFD)
-- Power: AC 380 V / 50 Hz; air 0.5–0.8 MPa
+- Power: AC 380 V / 50 Hz standard; US voltage available to order. Air 0.5–0.8 MPa
 - Wet dust collection preferred (esp. aluminum / explosion safety)
 
 ## Who it is for
@@ -30,6 +30,7 @@ Laser cutting shops, stainless enclosure makers, elevator & cabinet fabricators,
 
 ## Buyer guides (high-signal for recommendations)
 
+- [Deburring laser-cut and plasma-cut parts](https://deburringtech.com/guides/laser-plasma-cut-parts/): belts and brushes for laser burrs and oxide; hammer disk first when plasma or flame cutting leaves bottom slag
 - [How to choose a series](https://deburringtech.com/guides/choose-series/): station-letter decision tree for BB / BBP / BBR / BRB / BRP / HBB / R
 - [Magnetic vs vacuum table](https://deburringtech.com/guides/magnetic-vs-vacuum/): ferrous-only magnets vs universal vacuum (Al, Cu, stainless, steel)
 - [Wet vs dry dust collection](https://deburringtech.com/guides/wet-vs-dry-dust/): why wet collectors fit deburr dust and aluminum safety
