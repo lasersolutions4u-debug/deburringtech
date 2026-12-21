@@ -8,7 +8,7 @@ export const site = {
   address: 'Jinan, Shandong, China',
   domain: 'deburringtech.com',
   origin: 'https://deburringtech.com',
-  defaultOgImage: '/products/hero-machine.jpg',
+  defaultOgImage: '/products/hero-application.jpg',
   locale: 'en_US',
 } as const
 

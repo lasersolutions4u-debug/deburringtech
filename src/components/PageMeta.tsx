@@ -1,5 +1,9 @@
 import { useEffect } from 'react'
+import imageMeta from '../data/imageMeta.json'
 import { absoluteUrl, site } from '../data/site'
+
+type ImageMeta = { width: number; height: number }
+const images = imageMeta as Record<string, ImageMeta>
 
 type PageMetaProps = {
   title: string
@@ -45,6 +49,7 @@ export function PageMeta({
       'EUCHIO metal deburring machines for laser-cut sheet metal — belt, brush, and hammer-disk systems.'
     const url = absoluteUrl(path)
     const ogImage = absoluteUrl(image)
+    const ogSize = images[image]
 
     document.title = fullTitle
 
@@ -60,6 +65,10 @@ export function PageMeta({
     upsertMeta('property', 'og:description', desc)
     upsertMeta('property', 'og:url', url)
     upsertMeta('property', 'og:image', ogImage)
+    if (ogSize) {
+      upsertMeta('property', 'og:image:width', String(ogSize.width))
+      upsertMeta('property', 'og:image:height', String(ogSize.height))
+    }
 
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', fullTitle)

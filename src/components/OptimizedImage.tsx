@@ -1,8 +1,15 @@
 import type { ImgHTMLAttributes } from 'react'
 import imageMeta from '../data/imageMeta.json'
 
-type Meta = { webp: string; width: number; height: number }
+type Meta = { webp: string; width: number; height: number; srcset?: string }
 const meta = imageMeta as Record<string, Meta>
+
+export const imageSizes = {
+  hero: '100vw',
+  split: '(max-width: 900px) 100vw, 50vw',
+  card: '(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw',
+  gallery: '(max-width: 720px) 100vw, 50vw',
+} as const
 
 function stripQuery(src: string) {
   const q = src.indexOf('?')
@@ -16,7 +23,15 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'width' | 'height
 }
 
 /** Serves WebP when available, keeps original as fallback, and reserves layout space. */
-export function OptimizedImage({ src, alt = '', priority = false, className, style, ...rest }: Props) {
+export function OptimizedImage({
+  src,
+  alt = '',
+  priority = false,
+  className,
+  style,
+  sizes = imageSizes.split,
+  ...rest
+}: Props) {
   const clean = stripQuery(src)
   const info = meta[clean]
   const loading = priority ? 'eager' : (rest.loading ?? 'lazy')
@@ -32,6 +47,7 @@ export function OptimizedImage({ src, alt = '', priority = false, className, sty
         loading={loading}
         decoding="async"
         fetchPriority={fetchPriority}
+        sizes={sizes}
         {...rest}
       />
     )
@@ -39,7 +55,7 @@ export function OptimizedImage({ src, alt = '', priority = false, className, sty
 
   return (
     <picture>
-      <source srcSet={info.webp} type="image/webp" />
+      <source srcSet={info.srcset ?? info.webp} type="image/webp" sizes={sizes} />
       <img
         src={src}
         alt={alt}
@@ -50,6 +66,7 @@ export function OptimizedImage({ src, alt = '', priority = false, className, sty
         loading={loading}
         decoding="async"
         fetchPriority={fetchPriority}
+        sizes={sizes}
         {...rest}
       />
     </picture>

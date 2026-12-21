@@ -1,0 +1,20 @@
+/products/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/applications/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/factory/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/selling/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/details/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/brand/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

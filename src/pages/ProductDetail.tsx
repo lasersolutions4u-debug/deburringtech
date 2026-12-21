@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { JsonLd } from '../components/JsonLd'
-import { OptimizedImage } from '../components/OptimizedImage'
+import { imageSizes, OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { QuoteClose, quoteHref } from '../components/QuoteClose'
 import {
@@ -63,7 +63,12 @@ export function ProductDetail() {
 
       <section className="section">
         <div className="container split">
-          <OptimizedImage src={series.image} alt={`${series.code} machine`} />
+          <OptimizedImage
+            src={series.image}
+            alt={`EUCHIO ${series.code} metal deburring machine`}
+            sizes={imageSizes.split}
+            priority
+          />
           <div>
             <div className="eyebrow">Fit</div>
             <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', textTransform: 'uppercase', marginTop: '0.7rem' }}>
@@ -162,7 +167,11 @@ export function ProductDetail() {
                 with the max grinding width (example: 1000BBR = 1000 mm, dual belt + rounding).
               </p>
             </div>
-            <OptimizedImage src={series.processImage} alt={`${series.code} process diagram`} />
+            <OptimizedImage
+              src={series.processImage}
+              alt={`${series.code} deburring process layout`}
+              sizes={imageSizes.split}
+            />
           </div>
         </section>
       ) : null}
@@ -177,7 +186,11 @@ export function ProductDetail() {
             {series.models.map((m) => (
               <article className="product-card" key={m.model}>
                 <figure>
-                  <OptimizedImage src={m.image} alt={m.model} />
+                  <OptimizedImage
+                    src={m.image}
+                    alt={`EUCHIO ${m.model} metal deburring machine`}
+                    sizes={imageSizes.card}
+                  />
                 </figure>
                 <div className="body">
                   <div className="code">{series.code}</div>

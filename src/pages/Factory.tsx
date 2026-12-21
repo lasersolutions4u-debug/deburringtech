@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { OptimizedImage } from '../components/OptimizedImage'
+import { imageSizes, OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 
 const workshopShots = [
@@ -116,6 +116,7 @@ export function Factory() {
                 <OptimizedImage
                   src={shot.src}
                   alt={shot.alt}
+                  sizes={imageSizes.gallery}
                   style={shot.src.endsWith('exterior.jpg') ? { objectPosition: 'center 72%' } : undefined}
                 />
                 <figcaption>{shot.caption}</figcaption>
@@ -138,7 +139,7 @@ export function Factory() {
           <div className="gallery">
             {inspectionShots.map((shot) => (
               <figure key={shot.src}>
-                <OptimizedImage src={shot.src} alt={shot.alt} />
+                <OptimizedImage src={shot.src} alt={shot.alt} sizes={imageSizes.gallery} />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
             ))}

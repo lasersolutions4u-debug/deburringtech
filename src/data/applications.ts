@@ -4,6 +4,7 @@ export const applications = [
     title: 'Laser blanking',
     recommend: 'BB, BBR',
     image: '/applications/laser.jpg',
+    alt: 'Laser-cut sheet metal blanks for EUCHIO deburring',
     copy: 'High volume, moderate burrs, cost-efficient processing. Dual belts clear dross; BBR adds edge rounding when chamfer is specified.',
   },
   {
@@ -11,6 +12,7 @@ export const applications = [
     title: 'Electrical cabinets',
     recommend: 'BBP, BRB',
     image: '/applications/cabinets.jpg',
+    alt: 'Electrical cabinet panels that need clean edges after deburring',
     copy: 'Door skins, side panels, and mounting plates need clean edges and even grain. Brush stations keep cosmetic faces scratch-safe for switchgear and PLC enclosures.',
   },
   {
@@ -18,6 +20,7 @@ export const applications = [
     title: 'Elevator cladding',
     recommend: 'BBP, BRP',
     image: '/applications/elevator.jpg',
+    alt: 'Elevator cladding panels prepared for stainless drawing and deburring',
     copy: 'Cabin walls, doors, and cover panels demand uniform stainless drawing. Deburr first, then brush-draw so reflections stay consistent across large flat sheets.',
   },
   {
@@ -25,6 +28,7 @@ export const applications = [
     title: 'Construction & agri machinery',
     recommend: 'BB, BBR, HBB',
     image: '/applications/machinery.jpg',
+    alt: 'Construction and agricultural machinery plate for slag and burr removal',
     copy: 'Thick plate, flame-cut brackets, and structural blanks for excavators, loaders, and farm equipment — clear slag and burrs before weld or paint.',
   },
   {
@@ -32,6 +36,7 @@ export const applications = [
     title: 'Mechanical components',
     recommend: 'BB, BBR, BRB',
     image: '/applications/components.jpg',
+    alt: 'Mechanical components and laser-cut blanks after edge finishing',
     copy: 'Gears, brackets, and laser-cut blanks for machine assemblies. Remove dross and sharp edges so parts seat cleanly before assembly, coating, or heat treatment.',
   },
   {
@@ -39,6 +44,7 @@ export const applications = [
     title: 'Flame & hybrid cutting',
     recommend: 'HBB',
     image: '/applications/flame.jpg',
+    alt: 'Flame-cut plate with slag before hammer-disk and belt finishing',
     copy: 'Bottom slag and heavy dross that used to need a hammer. The hammer-disk station knocks slag automatically before belt finishing.',
   },
 ] as const

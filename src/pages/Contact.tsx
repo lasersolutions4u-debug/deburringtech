@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { JsonLd } from '../components/JsonLd'
-import { OptimizedImage } from '../components/OptimizedImage'
+import { imageSizes, OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { beforeAfter, brandComponents } from '../data/advantages'
 import { faqs } from '../data/faq'
@@ -287,6 +287,7 @@ export function Contact() {
                   src="/products/1000BB.jpg"
                   alt="EUCHIO metal deburring machine EU-1000BB, dual abrasive belt, 1000 mm working width"
                   priority
+                  sizes={imageSizes.split}
                 />
                 <figcaption>EU-1000BB · widths 800–1600 mm</figcaption>
               </figure>
@@ -305,7 +306,7 @@ export function Contact() {
           <div className="gallery">
             {beforeAfter.map((shot) => (
               <figure key={shot.src}>
-                <OptimizedImage src={shot.src} alt={shot.caption} />
+                <OptimizedImage src={shot.src} alt={shot.caption} sizes={imageSizes.gallery} />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
             ))}
@@ -378,7 +379,7 @@ export function Contact() {
           <div className="gallery">
             {proofShots.map((shot) => (
               <figure key={shot.src}>
-                <OptimizedImage src={shot.src} alt={shot.alt} />
+                <OptimizedImage src={shot.src} alt={shot.alt} sizes={imageSizes.gallery} />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
             ))}

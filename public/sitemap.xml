@@ -1,82 +1,314 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://deburringtech.com/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/hero-application.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BBW.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BBR.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BRB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/hero-chamfer.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000HBBB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-front.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/laser.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/cabinets.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/elevator.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/machinery.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/components.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/flame.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/products/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BBW.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BBR.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BRB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/hero-chamfer.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000HBBB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000R.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/products/bb/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BB-process.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/800BB.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/products/bbp/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BBW.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BBW-process.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/800BBW.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/products/bbr/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BBR.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BBR-process.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1300BBR.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/products/brb/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BRB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BRB-process.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1300BRB.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/products/brp/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/hero-chamfer.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/products/hbb/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000HBBB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/800HBBB-process.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/800HBBB.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/products/r/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000R.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000R-process.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1300R.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/advantages/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/aviation-connectors.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/wet-dust-collector.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/vacuum-dust-system.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/machine-studio-1000bbr.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/infeed-safety.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/dust-bellows-protection.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/abrasive-surface.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/servo-drive-chain.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/pressure-alarm.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/details/euchio-10-inch-plc-touchscreen-hmi.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/electrical-cabinet.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/machine-feet.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/conveyor-rollers.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/before-after-gears.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/before-after-holes.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/before-after-weld.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/precision-adjustment.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/applications/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/laser.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/cabinets.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/elevator.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/machinery.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/components.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/applications/flame.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/factory/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-exterior.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-hall.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-front.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-side.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-infeed.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-brushes.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-belts.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/contact/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://deburringtech.com/products/1000BB.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/before-after-gears.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/before-after-holes.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/before-after-weld.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-front.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-side.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/inspect-20261209-brushes.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/guides/laser-plasma-cut-parts/</loc>

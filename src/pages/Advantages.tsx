@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { OptimizedImage } from '../components/OptimizedImage'
+import { imageSizes, OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { Reveal } from '../components/Reveal'
 import {
@@ -45,7 +45,11 @@ export function Advantages() {
               <Reveal key={item.title} delay={i * 60}>
                 <article className="product-card">
                   <figure>
-                    <OptimizedImage src={item.image} alt={item.title} />
+                    <OptimizedImage
+                      src={item.image}
+                      alt={`${item.title} on an EUCHIO deburring machine`}
+                      sizes={imageSizes.card}
+                    />
                   </figure>
                   <div className="body">
                     <h3>{item.title}</h3>
@@ -75,11 +79,19 @@ export function Advantages() {
                         ))}
                       </ul>
                     </div>
-                    <OptimizedImage src={item.image} alt={item.title} />
+                    <OptimizedImage
+                      src={item.image}
+                      alt={`${item.title} on an EUCHIO deburring machine`}
+                      sizes={imageSizes.split}
+                    />
                   </>
                 ) : (
                   <>
-                    <OptimizedImage src={item.image} alt={item.title} />
+                    <OptimizedImage
+                      src={item.image}
+                      alt={`${item.title} on an EUCHIO deburring machine`}
+                      sizes={imageSizes.split}
+                    />
                     <div>
                       <div className="eyebrow">{item.number}</div>
                       <h2 className="section-title">{item.title}</h2>
@@ -140,7 +152,7 @@ export function Advantages() {
           <div className="gallery">
             {beforeAfter.map((shot) => (
               <figure key={shot.src}>
-                <OptimizedImage src={shot.src} alt={shot.caption} />
+                <OptimizedImage src={shot.src} alt={shot.caption} sizes={imageSizes.gallery} />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
             ))}
@@ -159,7 +171,7 @@ export function Advantages() {
           <div className="gallery">
             {detailGallery.map((shot) => (
               <figure key={shot.src}>
-                <OptimizedImage src={shot.src} alt={shot.caption} />
+                <OptimizedImage src={shot.src} alt={shot.caption} sizes={imageSizes.gallery} />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
             ))}

@@ -39,10 +39,14 @@ function absoluteUrl(pathOrUrl = '/') {
   return `${origin}${normalized}`
 }
 
+const imageMeta = JSON.parse(await readFile(path.join(siteRoot, 'src/data/imageMeta.json'), 'utf8'))
+
 function applyHead(html, meta) {
   if (!meta) return html
   const url = absoluteUrl(meta.path)
-  const image = absoluteUrl(meta.image || '/products/hero-machine.jpg')
+  const imagePath = meta.image || '/products/hero-application.jpg'
+  const image = absoluteUrl(imagePath)
+  const imageSize = imageMeta[imagePath]
 
   let next = html
   next = next.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
@@ -70,6 +74,16 @@ function applyHead(html, meta) {
     /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
     `<meta property="og:image" content="${escapeAttr(image)}" />`,
   )
+  if (imageSize) {
+    next = next.replace(
+      /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:image:width" content="${imageSize.width}" />`,
+    )
+    next = next.replace(
+      /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:image:height" content="${imageSize.height}" />`,
+    )
+  }
   next = next.replace(
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
     `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`,
@@ -119,6 +133,18 @@ try {
       `<div id="root">${appHtml}</div>`,
     )
     html = applyHead(html, meta)
+    if (route !== '/') {
+      html = html.replace(
+        /\s*<link\s+rel="preload"\s+as="image"[\s\S]*?\/>/,
+        '',
+      )
+    } else if (imageMeta['/products/hero-application.jpg']?.srcset) {
+      const hero = imageMeta['/products/hero-application.jpg']
+      html = html.replace(
+        /<link\s+rel="preload"\s+as="image"[\s\S]*?\/>/,
+        `<link rel="preload" as="image" type="image/webp" href="${hero.webp}" imagesrcset="${hero.srcset}" imagesizes="100vw" fetchpriority="high" />`,
+      )
+    }
     const outFile = outPathForRoute(route)
     await mkdir(path.dirname(outFile), { recursive: true })
     await writeFile(outFile, html, 'utf8')
