@@ -51,16 +51,68 @@
       gtag('config', 'G-C0LJYFXCZM')
       gtag('config', 'AW-18574279538', { allow_enhanced_conversions: true })
 
+      var ADS_EMAIL_CONVERSION = 'AW-18574279538/gH56CMuo8skdEPKG9JhF'
+      var ADS_WHATSAPP_CONVERSION = 'AW-18574279538/x4i7CM6o8skdEPKG9JhF'
+
+      function gtag_report_conversion(url, sendTo, gaEvent) {
+        var finished = false
+        var callback = function () {
+          if (finished) return
+          finished = true
+          if (typeof url !== 'undefined' && url) {
+            window.location = url
+          }
+        }
+        if (gaEvent) {
+          gtag('event', gaEvent, { send_to: 'G-C0LJYFXCZM' })
+        }
+        gtag('event', 'conversion', {
+          send_to: sendTo,
+          value: 1.0,
+          currency: 'USD',
+          event_callback: callback,
+          event_timeout: 2000
+        })
+        window.setTimeout(callback, 2000)
+        return false
+      }
+      window.gtag_report_conversion = gtag_report_conversion
+
       document.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0) return
         var node = event.target
         var link = node && node.closest ? node.closest('a') : null
         if (!link) return
         var href = link.getAttribute('href') || ''
+        var sendTo = ''
+        var gaEvent = ''
         if (href.indexOf('wa.me') !== -1) {
-          gtag('event', 'conversion', { send_to: 'AW-18574279538/x4i7CM6o8skdEPKG9JhF' })
+          sendTo = ADS_WHATSAPP_CONVERSION
+          gaEvent = 'whatsapp_click'
         } else if (href.indexOf('mailto:') === 0) {
-          gtag('event', 'conversion', { send_to: 'AW-18574279538/gH56CMuo8skdEPKG9JhF' })
+          sendTo = ADS_EMAIL_CONVERSION
+          gaEvent = 'email_click'
         }
+        if (!sendTo) return
+
+        var modifierClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+        if (modifierClick) {
+          gtag('event', gaEvent, { send_to: 'G-C0LJYFXCZM' })
+          gtag('event', 'conversion', {
+            send_to: sendTo,
+            value: 1.0,
+            currency: 'USD'
+          })
+          return
+        }
+
+        event.preventDefault()
+        if (link.getAttribute('target') === '_blank') {
+          var opened = window.open(href, '_blank', 'noopener,noreferrer')
+          gtag_report_conversion(opened ? undefined : href, sendTo, gaEvent)
+          return
+        }
+        gtag_report_conversion(href, sendTo, gaEvent)
       })
 
       document.addEventListener('change', function (event) {
