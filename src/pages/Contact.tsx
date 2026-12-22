@@ -189,6 +189,18 @@ export function Contact() {
                 {errors.email ? <span className="field-error">{errors.email}</span> : null}
               </label>
 
+              <button
+                className="btn btn-primary form-submit-early"
+                type="submit"
+                disabled={status === 'sending'}
+              >
+                {status === 'sending' ? 'Sending…' : 'Get my quote'}
+              </button>
+
+              <p className="form-note form-more-note">
+                Optional details help us quote faster. You can send the form without them.
+              </p>
+
               <label>
                 Company <span className="field-optional">optional</span>
                 <input name="company" autoComplete="organization" placeholder="Company name" />
@@ -432,10 +444,6 @@ export function Contact() {
           </div>
         </div>
       </section>
-
-      <a className="quote-sticky" href="#quote">
-        Get a quote
-      </a>
     </>
   )
 }
