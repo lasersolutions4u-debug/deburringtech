@@ -31,6 +31,6 @@ export const nav = [
   { to: '/products', label: 'Products' },
   { to: '/advantages', label: 'Advantages' },
   { to: '/applications', label: 'Applications' },
-  { to: '/factory', label: 'Factory' },
+  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ] as const

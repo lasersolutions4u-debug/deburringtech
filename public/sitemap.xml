@@ -257,15 +257,27 @@
     </image:image>
   </url>
   <url>
-    <loc>https://deburringtech.com/factory/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://deburringtech.com/about/</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
       <image:loc>https://deburringtech.com/factory/inspect-20261209-exterior.jpg</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://deburringtech.com/factory/plant-deburring-sign.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/plant-move-in.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://deburringtech.com/factory/inspect-20261209-hall.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/plant-assembly.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/plant-line.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://deburringtech.com/factory/inspect-20261209-front.jpg</image:loc>
@@ -281,6 +293,30 @@
     </image:image>
     <image:image>
       <image:loc>https://deburringtech.com/factory/inspect-20261209-belts.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/office-building.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/office.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/office-desks.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/ship-lift.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/ship-wrap.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/ship-crate.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/ship-load.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/factory/ship-lash.jpg</image:loc>
     </image:image>
   </url>
   <url>

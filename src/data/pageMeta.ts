@@ -43,10 +43,11 @@ export const routeMetaList: RouteMeta[] = [
       'Laser blanking, electrical cabinets, elevator cladding, construction machinery, mechanical components, and flame-cut slag applications.',
   },
   {
-    path: '/factory',
-    title: `Deburring Machine Manufacturer — Factory ${brandSuffix}`,
+    path: '/about',
+    title: `About EUCHIO — Deburring Machine Manufacturer ${brandSuffix}`,
     description:
-      'EUCHIO manufactures deburring machines in Jinan: belt, brush, and hammer-disk lines, widths 800–1600 mm, built to order and inspected before export.',
+      'Jinan Euchio Machinery Co., Ltd. builds metal deburring machines in Zhangqiu, Jinan. Machines are assembled, inspected, and packed for export on the factory floor.',
+    image: '/factory/inspect-20261209-exterior.jpg',
   },
   {
     path: '/contact',

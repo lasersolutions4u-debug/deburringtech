@@ -15,7 +15,7 @@ const routes = [
   ...seriesIds.map((id) => `/products/${id}`),
   '/advantages',
   '/applications',
-  '/factory',
+  '/about',
   '/contact',
   '/guides/magnetic-vs-vacuum',
   '/guides/wet-vs-dry-dust',

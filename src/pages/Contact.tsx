@@ -418,8 +418,8 @@ export function Contact() {
             </div>
           </div>
           <div className="btn-group" style={{ marginTop: '1.5rem' }}>
-            <Link to="/factory" className="btn btn-ghost">
-              See the workshop
+            <Link to="/about" className="btn btn-ghost">
+              See the factory
             </Link>
             <a className="btn btn-primary" href="#quote">
               Get my quote

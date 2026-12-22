@@ -298,5 +298,77 @@
     "width": 1199,
     "height": 1600,
     "srcset": "/selling/wet-dust-collector-640.webp 640w, /selling/wet-dust-collector-960.webp 960w, /selling/wet-dust-collector.webp 1199w"
+  },
+  "/factory/plant-deburring-sign.jpg": {
+    "webp": "/factory/plant-deburring-sign.webp",
+    "width": 1600,
+    "height": 1200,
+    "srcset": "/factory/plant-deburring-sign-640.webp 640w, /factory/plant-deburring-sign-960.webp 960w, /factory/plant-deburring-sign-1280.webp 1280w, /factory/plant-deburring-sign.webp 1600w"
+  },
+  "/factory/plant-move-in.jpg": {
+    "webp": "/factory/plant-move-in.webp",
+    "width": 1600,
+    "height": 1200,
+    "srcset": "/factory/plant-move-in-640.webp 640w, /factory/plant-move-in-960.webp 960w, /factory/plant-move-in-1280.webp 1280w, /factory/plant-move-in.webp 1600w"
+  },
+  "/factory/plant-assembly.jpg": {
+    "webp": "/factory/plant-assembly.webp",
+    "width": 1600,
+    "height": 1200,
+    "srcset": "/factory/plant-assembly-640.webp 640w, /factory/plant-assembly-960.webp 960w, /factory/plant-assembly-1280.webp 1280w, /factory/plant-assembly.webp 1600w"
+  },
+  "/factory/plant-line.jpg": {
+    "webp": "/factory/plant-line.webp",
+    "width": 1600,
+    "height": 1194,
+    "srcset": "/factory/plant-line-640.webp 640w, /factory/plant-line-960.webp 960w, /factory/plant-line-1280.webp 1280w, /factory/plant-line.webp 1600w"
+  },
+  "/factory/office-building.jpg": {
+    "webp": "/factory/office-building.webp",
+    "width": 1600,
+    "height": 1200,
+    "srcset": "/factory/office-building-640.webp 640w, /factory/office-building-960.webp 960w, /factory/office-building-1280.webp 1280w, /factory/office-building.webp 1600w"
+  },
+  "/factory/office.jpg": {
+    "webp": "/factory/office.webp",
+    "width": 1600,
+    "height": 1199,
+    "srcset": "/factory/office-640.webp 640w, /factory/office-960.webp 960w, /factory/office-1280.webp 1280w, /factory/office.webp 1600w"
+  },
+  "/factory/office-desks.jpg": {
+    "webp": "/factory/office-desks.webp",
+    "width": 1600,
+    "height": 1199,
+    "srcset": "/factory/office-desks-640.webp 640w, /factory/office-desks-960.webp 960w, /factory/office-desks-1280.webp 1280w, /factory/office-desks.webp 1600w"
+  },
+  "/factory/ship-wrap.jpg": {
+    "webp": "/factory/ship-wrap.webp",
+    "width": 1600,
+    "height": 1194,
+    "srcset": "/factory/ship-wrap-640.webp 640w, /factory/ship-wrap-960.webp 960w, /factory/ship-wrap-1280.webp 1280w, /factory/ship-wrap.webp 1600w"
+  },
+  "/factory/ship-crate.jpg": {
+    "webp": "/factory/ship-crate.webp",
+    "width": 1600,
+    "height": 1600,
+    "srcset": "/factory/ship-crate-640.webp 640w, /factory/ship-crate-960.webp 960w, /factory/ship-crate-1280.webp 1280w, /factory/ship-crate.webp 1600w"
+  },
+  "/factory/ship-load.jpg": {
+    "webp": "/factory/ship-load.webp",
+    "width": 1600,
+    "height": 1517,
+    "srcset": "/factory/ship-load-640.webp 640w, /factory/ship-load-960.webp 960w, /factory/ship-load-1280.webp 1280w, /factory/ship-load.webp 1600w"
+  },
+  "/factory/ship-lash.jpg": {
+    "webp": "/factory/ship-lash.webp",
+    "width": 1600,
+    "height": 1194,
+    "srcset": "/factory/ship-lash-640.webp 640w, /factory/ship-lash-960.webp 960w, /factory/ship-lash-1280.webp 1280w, /factory/ship-lash.webp 1600w"
+  },
+  "/factory/ship-lift.jpg": {
+    "webp": "/factory/ship-lift.webp",
+    "width": 1600,
+    "height": 1194,
+    "srcset": "/factory/ship-lift-640.webp 640w, /factory/ship-lift-960.webp 960w, /factory/ship-lift-1280.webp 1280w, /factory/ship-lift.webp 1600w"
   }
 }

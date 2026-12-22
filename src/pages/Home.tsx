@@ -122,8 +122,8 @@ export function Home() {
                   </Link>
                 </div>
                 <p className="section-copy" style={{ marginTop: '1rem' }}>
-                  <Link to="/factory" style={{ color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '0.18em' }}>
-                    See the workshop
+                  <Link to="/about" style={{ color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '0.18em' }}>
+                    See the factory
                   </Link>
                 </p>
               </div>

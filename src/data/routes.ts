@@ -7,7 +7,7 @@ export const prerenderRoutes = [
   ...seriesList.map((s) => `/products/${s.id}`),
   '/advantages',
   '/applications',
-  '/factory',
+  '/about',
   '/contact',
   '/guides/magnetic-vs-vacuum',
   '/guides/wet-vs-dry-dust',

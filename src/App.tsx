@@ -1,9 +1,9 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { About } from './pages/About'
 import { Advantages } from './pages/Advantages'
 import { Applications } from './pages/Applications'
 import { Contact } from './pages/Contact'
-import { Factory } from './pages/Factory'
 import { ChooseSeries } from './pages/guides/ChooseSeries'
 import { LaserPlasmaCutParts } from './pages/guides/LaserPlasmaCutParts'
 import { MagneticVsVacuum } from './pages/guides/MagneticVsVacuum'
@@ -24,7 +24,8 @@ export default function App() {
         <Route path="products/:id" element={<ProductDetail />} />
         <Route path="advantages" element={<Advantages />} />
         <Route path="applications" element={<Applications />} />
-        <Route path="factory" element={<Factory />} />
+        <Route path="about" element={<About />} />
+        <Route path="factory" element={<Navigate to="/about" replace />} />
         <Route path="contact" element={<Contact />} />
         <Route path="guides/magnetic-vs-vacuum" element={<MagneticVsVacuum />} />
         <Route path="guides/wet-vs-dry-dust" element={<WetVsDryDust />} />
