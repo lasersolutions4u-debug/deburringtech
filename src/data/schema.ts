@@ -10,7 +10,7 @@ export const organizationSchema = {
   url: site.origin,
   logo: absoluteUrl('/brand/icon-512.png'),
   email: site.email,
-  telephone: site.whatsappDisplay,
+  telephone: site.phone,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Jinan',
@@ -22,7 +22,7 @@ export const organizationSchema = {
       '@type': 'ContactPoint',
       contactType: 'sales',
       email: site.email,
-      telephone: site.whatsappDisplay,
+      telephone: site.phone,
       availableLanguage: ['English', 'Chinese'],
     },
   ],

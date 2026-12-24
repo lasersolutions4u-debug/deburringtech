@@ -4,7 +4,7 @@ import { PageMeta } from '../components/PageMeta'
 import { ProductCard } from '../components/ProductCard'
 import { Reveal } from '../components/Reveal'
 import { applications } from '../data/applications'
-import { seriesList } from '../data/products'
+import { seriesCards } from '../data/productList'
 import { whatsappLink } from '../data/site'
 
 export function Home() {
@@ -84,7 +84,7 @@ export function Home() {
             </div>
           </Reveal>
           <div className="card-grid">
-            {seriesList.slice(0, 6).map((s, i) => (
+            {seriesCards.slice(0, 6).map((s, i) => (
               <Reveal key={s.id} delay={i * 60}>
                 <ProductCard series={s} />
               </Reveal>

@@ -3,6 +3,8 @@ export const site = {
   productLine: 'DeburringTech',
   tagline: 'Metal deburring machines for laser-cut sheet metal',
   email: 'sales@deburringtech.com',
+  phone: '+13233313675',
+  phoneDisplay: '+1 323 331 3675',
   whatsapp: '+8618615584502',
   whatsappDisplay: '+86 186 1558 4502',
   address: 'Jinan, Shandong, China',
@@ -25,6 +27,7 @@ export const absoluteUrl = (path = '/') => {
 
 export const whatsappLink = `https://wa.me/${site.whatsapp.replace(/\D/g, '')}`
 export const mailtoLink = `mailto:${site.email}`
+export const phoneLink = `tel:${site.phone}`
 
 export const nav = [
   { to: '/', label: 'Home' },

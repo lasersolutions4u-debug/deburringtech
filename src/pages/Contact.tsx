@@ -6,11 +6,11 @@ import { imageSizes, OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { beforeAfter, brandComponents } from '../data/advantages'
 import { faqs } from '../data/faq'
-import { seriesList } from '../data/products'
+import { seriesCards } from '../data/productList'
 import { faqPageSchema } from '../data/schema'
 import { reportContactConversion, reportQuoteFormStart } from '../lib/ads'
 import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from '../lib/forms'
-import { mailtoLink, site, whatsappLink } from '../data/site'
+import { mailtoLink, phoneLink, site, whatsappLink } from '../data/site'
 
 const proofShots = [
   {
@@ -277,6 +277,8 @@ export function Contact() {
                     WhatsApp
                   </a>
                   {' · '}
+                  <a href={phoneLink}>Phone {site.phoneDisplay}</a>
+                  {' · '}
                   <a href={mailtoLink}>{site.email}</a>
                 </p>
               ) : null}
@@ -365,7 +367,7 @@ export function Contact() {
             </p>
           </div>
           <div className="guide-link-grid">
-            {seriesList.map((item) => (
+            {seriesCards.map((item) => (
               <Link key={item.id} to={`/products/${item.id}`} className="guide-link">
                 <span className="eyebrow">{item.code}</span>
                 <strong>{item.name}</strong>

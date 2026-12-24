@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom'
-import type { Series } from '../data/products'
+import type { SeriesCard } from '../data/productList'
 import { imageSizes, OptimizedImage } from './OptimizedImage'
 
-export function ProductCard({ series }: { series: Series }) {
+export function ProductCard({
+  series,
+  priority = false,
+}: {
+  series: SeriesCard
+  priority?: boolean
+}) {
   return (
     <Link to={`/products/${series.id}`} className="product-card">
       <figure>
@@ -10,6 +16,7 @@ export function ProductCard({ series }: { series: Series }) {
           src={series.image}
           alt={`${series.code} metal deburring machine`}
           sizes={imageSizes.card}
+          priority={priority}
         />
       </figure>
       <div className="body">

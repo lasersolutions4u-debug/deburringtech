@@ -1,17 +1,12 @@
-export type SeriesId = 'bb' | 'bbp' | 'bbr' | 'brb' | 'brp' | 'hbb' | 'r'
+import { seriesCards, type SeriesCard, type SeriesId } from './productList'
 
-export type Series = {
-  id: SeriesId
-  code: string
-  name: string
-  process: string
+export type { SeriesId }
+
+export type Series = SeriesCard & {
   processSteps: string[]
-  summary: string
   bestFor: string[]
   notIdealFor: string[]
   industries: string[]
-  widths: number[]
-  image: string
   processImage?: string
   models: { model: string; image: string }[]
   /** Extra buyer-facing paragraphs for thinner product pages. */
@@ -44,42 +39,25 @@ export function seriesMetaTitle(series: Series) {
   return `${series.code} Metal Deburring Machine — ${series.name}`
 }
 
-export const seriesList: Series[] = [
-  {
-    id: 'bb',
-    code: 'BB',
-    name: 'Dual Abrasive Belt',
-    process: 'Belt → Belt',
+const seriesDetails: Record<SeriesId, Omit<Series, keyof SeriesCard>> = {
+  bb: {
     processSteps: ['Abrasive belt', 'Abrasive belt'],
-    summary:
-      'Entry deburring platform for laser-cut parts. Removes burrs and oxide scale, lightly textures the surface, and improves finish when a full edge radius is not required.',
     bestFor: [
       'Laser cutting shops',
       'Cost-sensitive lines',
       '“No sharp edges” requirements',
       'Oxide scale removal',
     ],
-    notIdealFor: [
-      'Tall burrs above the plate face',
-      'High-demand edge rounding',
-    ],
+    notIdealFor: ['Tall burrs above the plate face', 'High-demand edge rounding'],
     industries: ['Laser blanking', 'General sheet metal'],
-    widths: [800, 1000, 1300, 1600],
-    image: '/products/1000BB.jpg',
     processImage: '/products/1000BB-process.jpg',
     models: [
       { model: '800BB', image: '/products/800BB.jpg' },
       { model: '1000BB', image: '/products/1000BB.jpg' },
     ],
   },
-  {
-    id: 'bbp',
-    code: 'BBP / BBW',
-    name: 'Belt + Drawing / Polishing',
-    process: 'Belt → Belt → Wire brush',
+  bbp: {
     processSteps: ['Abrasive belt', 'Abrasive belt', 'Drawing / polishing brush'],
-    summary:
-      'BB architecture plus a brush station for grain drawing or fine polishing. The go-to choice for stainless and precision sheet-metal cosmetics.',
     bestFor: [
       'Stainless cabinets & enclosures',
       'Unified grain / brushed finish',
@@ -88,47 +66,29 @@ export const seriesList: Series[] = [
     ],
     notIdealFor: ['Heavy slag from flame cutting'],
     industries: ['Stainless fabrication', 'Precision sheet metal', 'Electrical enclosures'],
-    widths: [800, 1000, 1300, 1600],
-    image: '/products/1000BBW.jpg',
     processImage: '/products/1000BBW-process.jpg',
     models: [
       { model: '800BBW', image: '/products/800BBW.jpg' },
       { model: '1000BBW', image: '/products/1000BBW.jpg' },
     ],
   },
-  {
-    id: 'bbr',
-    code: 'BBR',
-    name: 'Dual Belt + Edge Rounding',
-    process: 'Belt → Belt → Rotary brush',
+  bbr: {
     processSteps: ['Abrasive belt', 'Abrasive belt', 'Edge-rounding brushes'],
-    summary:
-      'Two belt passes clear heavier burrs first; the final brush station applies the edge radius. Built for laser blanking with aggressive dross.',
     bestFor: [
       'Larger laser burrs',
       'Carbon steel blanking',
       'High throughput deburring + chamfer',
     ],
-    notIdealFor: [
-      'Mirror-like surface uniformity (light brush marks may remain)',
-    ],
+    notIdealFor: ['Mirror-like surface uniformity (light brush marks may remain)'],
     industries: ['Laser blanking', 'Carbon steel fabrication'],
-    widths: [800, 1000, 1300, 1600],
-    image: '/products/1000BBR.jpg',
     processImage: '/products/1000BBR-process.jpg',
     models: [
       { model: '1000BBR', image: '/products/1000BBR.jpg' },
       { model: '1300BBR', image: '/products/1300BBR.jpg' },
     ],
   },
-  {
-    id: 'brb',
-    code: 'BRB',
-    name: 'Belt + Round + Belt',
-    process: 'Belt → Rotary brush → Belt',
+  brb: {
     processSteps: ['Abrasive belt', 'Edge-rounding brushes', 'Finishing belt'],
-    summary:
-      'Deburr, round the edge, then re-dress the face. Delivers clean radii with a refined surface — preferred for small burrs and high cosmetic standards.',
     bestFor: [
       'Small burrs with high surface quality',
       'Stainless, aluminum, copper',
@@ -136,22 +96,14 @@ export const seriesList: Series[] = [
     ],
     notIdealFor: ['Very large dross that needs two aggressive belt passes first'],
     industries: ['Precision sheet metal', 'Semiconductor', 'Electronics'],
-    widths: [800, 1000, 1300, 1600],
-    image: '/products/1000BRB.jpg',
     processImage: '/products/1000BRB-process.jpg',
     models: [
       { model: '1000BRB', image: '/products/1000BRB.jpg' },
       { model: '1300BRB', image: '/products/1300BRB.jpg' },
     ],
   },
-  {
-    id: 'brp',
-    code: 'BRP',
-    name: 'Round + Polish Focus',
-    process: 'Belt → Brush → Belt / polish',
+  brp: {
     processSteps: ['Abrasive belt', 'Edge-rounding brushes', 'Finishing / polish'],
-    summary:
-      'Small-burr series for shops that need a controlled edge radius and a consistent face finish in one pass — stainless, electronics housings, and cosmetic panels.',
     bestFor: [
       'Precision stainless parts',
       'Electronics housings',
@@ -164,8 +116,6 @@ export const seriesList: Series[] = [
       'Cost-only “no sharp edge” jobs with no finish spec',
     ],
     industries: ['Precision sheet metal', 'Stainless', 'Electronics'],
-    widths: [800, 1000, 1300, 1600],
-    image: '/products/hero-chamfer.jpg',
     models: [{ model: 'BRP series', image: '/products/hero-chamfer.jpg' }],
     detail: [
       'BRP sits next to BRB on the decision tree: both handle small burrs and edge rounding, then finish the face. Choose BRP when the buyer brief calls out radius and polish/grain together — not just “deburr and ship.”',
@@ -196,14 +146,8 @@ export const seriesList: Series[] = [
       },
     ],
   },
-  {
-    id: 'hbb',
-    code: 'HBB',
-    name: 'Hammer Disk + Belts',
-    process: 'Hammer disk → Belt → Belt → Belt',
+  hbb: {
     processSteps: ['Hammer disk (slag knock-off)', 'Abrasive belt', 'Abrasive belt', 'Abrasive belt'],
-    summary:
-      'Flame-cut and hybrid-cut slag knock-off: a hammer disk clears bottom dross automatically, then abrasive belts finish the faces — replacing manual hammering before deburr.',
     bestFor: [
       'Flame-cut bottom slag',
       'Laser pierce + flame cut hybrid process',
@@ -216,8 +160,6 @@ export const seriesList: Series[] = [
       'Parts that must stay scratch-free on both faces before paint',
     ],
     industries: ['Heavy plate', 'Flame / hybrid cutting', 'Structural fabrication'],
-    widths: [800, 1000, 1300, 1600],
-    image: '/products/1000HBBB.jpg',
     processImage: '/products/800HBBB-process.jpg',
     models: [
       { model: '800HBBB', image: '/products/800HBBB.jpg' },
@@ -256,14 +198,8 @@ export const seriesList: Series[] = [
       },
     ],
   },
-  {
-    id: 'r',
-    code: 'R',
-    name: 'Rotary Brush Station',
-    process: 'Rotary brushes',
+  r: {
     processSteps: ['Edge-rounding / brush unit'],
-    summary:
-      'Brush-first platform for edge rounding and surface conditioning when you do not need a full dual-belt deburring line — or when brushes complement an upstream belt machine.',
     bestFor: [
       'Edge rounding focus (target R ≤ 1 mm)',
       'Complementary brush processing after belts',
@@ -276,8 +212,6 @@ export const seriesList: Series[] = [
       'Large laser dross that needs 40/80 belt pairs first',
     ],
     industries: ['Sheet metal finishing', 'Secondary edge cells', 'Laser shops with existing belt capacity'],
-    widths: [1000, 1300],
-    image: '/products/1000R.jpg',
     processImage: '/products/1000R-process.jpg',
     models: [
       { model: '1000R', image: '/products/1000R.jpg' },
@@ -312,39 +246,16 @@ export const seriesList: Series[] = [
       },
     ],
   },
-]
+}
+
+export const seriesList: Series[] = seriesCards.map((card) => ({
+  ...card,
+  ...seriesDetails[card.id],
+}))
 
 export function getSeries(id: string): Series | undefined {
   return seriesList.find((s) => s.id === id)
 }
-
-export const platforms = [
-  {
-    id: 'magnetic',
-    title: 'Magnetic table',
-    points: [
-      'Cost-effective holding for ferrous materials (e.g. carbon steel)',
-      'Marble base ground to ~0.05 mm flatness on magnetic machines',
-      'Not suitable for aluminum, copper, or austenitic stainless',
-    ],
-  },
-  {
-    id: 'vacuum',
-    title: 'Vacuum table',
-    points: [
-      'Holds aluminum, copper, stainless, and carbon steel',
-      '25 mm hole pitch standard; denser grids available for tiny parts',
-      'Requires a vacuum blower; preferred when budget allows',
-    ],
-  },
-] as const
-
-export const gritGuide = [
-  { case: 'Heavy burrs', grit: '40 → 80' },
-  { case: 'Typical laser parts', grit: '80 → 120' },
-  { case: 'Precision sheet metal', grit: '120 → 180' },
-  { case: 'Drawing / polish', grit: '180 → 300 → 600' },
-] as const
 
 /** Representative power/weight by width for BB (magnetic / vacuum kW, weight kg). */
 export const bbPowerByWidth: Record<

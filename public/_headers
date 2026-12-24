@@ -1,16 +1,37 @@
-/products/*
+/products/*.jpg
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
-/applications/*
+/products/*.webp
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
-/factory/*
+/applications/*.jpg
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
-/selling/*
+/applications/*.webp
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
-/details/*
+/factory/*.jpg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/factory/*.webp
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/selling/*.jpg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/selling/*.jpeg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/selling/*.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/selling/*.webp
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/details/*.jpg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/details/*.webp
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
 /brand/*

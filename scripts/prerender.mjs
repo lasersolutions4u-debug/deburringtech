@@ -145,6 +145,13 @@ try {
         `<link rel="preload" as="image" type="image/webp" href="${hero.webp}" imagesrcset="${hero.srcset}" imagesizes="100vw" fetchpriority="high" />`,
       )
     }
+    if (route === '/products' && imageMeta['/products/1000BB.jpg']?.srcset) {
+      const firstCard = imageMeta['/products/1000BB.jpg']
+      html = html.replace(
+        '</head>',
+        `    <link rel="preload" as="image" type="image/webp" href="${firstCard.webp}" imagesrcset="${firstCard.srcset}" imagesizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" fetchpriority="high" />\n  </head>`,
+      )
+    }
     const outFile = outPathForRoute(route)
     await mkdir(path.dirname(outFile), { recursive: true })
     await writeFile(outFile, html, 'utf8')

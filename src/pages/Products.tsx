@@ -1,8 +1,10 @@
+import { Link } from 'react-router-dom'
 import { PageMeta } from '../components/PageMeta'
 import { ProductCard } from '../components/ProductCard'
-import { QuoteClose } from '../components/QuoteClose'
+import { QuoteClose, quoteHref } from '../components/QuoteClose'
 import { Reveal } from '../components/Reveal'
-import { gritGuide, platforms, seriesList } from '../data/products'
+import { gritGuide, platforms, seriesCards } from '../data/productList'
+import { phoneLink, site } from '../data/site'
 
 export function Products() {
   return (
@@ -22,15 +24,24 @@ export function Products() {
             abrasive belt, R = rotary edge brushes, P / W = drawing or polishing brush, H =
             hammer disk for slag knock-off.
           </p>
+          <div className="btn-group page-hero-actions">
+            <Link to={quoteHref()} className="btn btn-primary">
+              Get a quote
+            </Link>
+          </div>
+          <p className="page-hero-phone">
+            Phone <a href={phoneLink}>{site.phoneDisplay}</a>
+            <span className="page-hero-phone-raw"> ({site.phone})</span>
+          </p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
           <div className="card-grid">
-            {seriesList.map((s, i) => (
+            {seriesCards.map((s, i) => (
               <Reveal key={s.id} delay={i * 50}>
-                <ProductCard series={s} />
+                <ProductCard series={s} priority={i === 0} />
               </Reveal>
             ))}
           </div>

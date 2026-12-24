@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { mailtoLink, site, whatsappLink } from '../data/site'
+import { mailtoLink, phoneLink, site, whatsappLink } from '../data/site'
 import { Logo } from './Logo'
 
 export function Footer() {
@@ -35,6 +35,7 @@ export function Footer() {
           <div className="footer-col">
             <h3>Contact</h3>
             <a href={mailtoLink}>{site.email}</a>
+            <a href={phoneLink}>Phone {site.phoneDisplay}</a>
             <a href={whatsappLink} target="_blank" rel="noreferrer">
               WhatsApp {site.whatsappDisplay}
             </a>
