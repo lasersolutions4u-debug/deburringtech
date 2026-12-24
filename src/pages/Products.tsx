@@ -5,7 +5,6 @@ import { ProductCard } from '../components/ProductCard'
 import { QuoteClose, quoteHref } from '../components/QuoteClose'
 import { Reveal } from '../components/Reveal'
 import { finishShots, gritGuide, platforms, seriesCards } from '../data/productList'
-import { phoneLink, site } from '../data/site'
 
 export function Products() {
   return (
@@ -30,10 +29,6 @@ export function Products() {
               Get a quote
             </Link>
           </div>
-          <p className="page-hero-phone">
-            Phone <a href={phoneLink}>{site.phoneDisplay}</a>
-            <span className="page-hero-phone-raw"> ({site.phone})</span>
-          </p>
         </div>
       </section>
 

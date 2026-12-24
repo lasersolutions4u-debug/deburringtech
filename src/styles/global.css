@@ -650,22 +650,6 @@ ul {
   margin-top: 1.5rem;
 }
 
-.page-hero-phone {
-  margin-top: 0.9rem;
-  color: var(--text);
-  font-size: 1.02rem;
-}
-
-.page-hero-phone a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.page-hero-phone-raw {
-  color: var(--muted);
-}
-
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1304,13 +1288,20 @@ td {
   gap: 1rem;
 }
 
-.wa-float {
+.wa-float,
+.phone-float {
   position: fixed;
   right: 1.15rem;
-  bottom: 1.15rem;
   z-index: 45;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.wa-float {
+  bottom: 1.15rem;
   gap: 0.45rem;
   min-height: 48px;
   padding: 0.7rem 1rem;
@@ -1321,11 +1312,19 @@ td {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.wa-float:hover {
+.phone-float {
+  bottom: calc(1.15rem + 48px + 0.7rem);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #f3f3f3;
+  color: #111;
+}
+
+.wa-float:hover,
+.phone-float:hover {
   transform: translateY(-2px);
   filter: brightness(1.05);
 }
@@ -1456,6 +1455,11 @@ td {
     bottom: 0.85rem;
   }
 
+  .phone-float {
+    right: 1.15rem;
+    bottom: calc(0.85rem + 52px + 0.7rem);
+  }
+
   .nav {
     display: none;
   }
@@ -1497,6 +1501,10 @@ td {
     padding: 0;
     justify-content: center;
     border-radius: 50%;
+  }
+
+  .phone-float {
+    right: 1.15rem;
   }
 }
 

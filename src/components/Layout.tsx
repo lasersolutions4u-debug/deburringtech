@@ -4,6 +4,7 @@ import { Footer } from './Footer'
 import { Header } from './Header'
 import { JsonLd } from './JsonLd'
 import { ScrollToTop } from './ScrollToTop'
+import { PhoneFloat } from './PhoneFloat'
 import { WhatsAppFloat } from './WhatsAppFloat'
 
 export function Layout() {
@@ -17,6 +18,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <PhoneFloat />
       <WhatsAppFloat />
     </>
   )

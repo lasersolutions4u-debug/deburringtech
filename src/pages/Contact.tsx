@@ -10,7 +10,7 @@ import { seriesCards } from '../data/productList'
 import { faqPageSchema } from '../data/schema'
 import { reportContactConversion, reportQuoteFormStart } from '../lib/ads'
 import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from '../lib/forms'
-import { mailtoLink, phoneLink, site, whatsappLink } from '../data/site'
+import { mailtoLink, site, whatsappLink } from '../data/site'
 
 const proofShots = [
   {
@@ -276,8 +276,6 @@ export function Contact() {
                   <a href={whatsappLink} target="_blank" rel="noreferrer">
                     WhatsApp
                   </a>
-                  {' · '}
-                  <a href={phoneLink}>Phone {site.phoneDisplay}</a>
                   {' · '}
                   <a href={mailtoLink}>{site.email}</a>
                 </p>

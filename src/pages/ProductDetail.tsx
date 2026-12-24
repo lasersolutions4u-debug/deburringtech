@@ -11,7 +11,6 @@ import {
   sharedProcessSpecs,
 } from '../data/products'
 import { productSchema } from '../data/schema'
-import { phoneLink, site } from '../data/site'
 
 export function ProductDetail() {
   const { id = '' } = useParams()
@@ -59,10 +58,6 @@ export function ProductDetail() {
               All series
             </Link>
           </div>
-          <p className="page-hero-phone">
-            Phone <a href={phoneLink}>{site.phoneDisplay}</a>
-            <span className="page-hero-phone-raw"> ({site.phone})</span>
-          </p>
         </div>
       </section>
 
