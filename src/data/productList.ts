@@ -105,6 +105,22 @@ export const platforms = [
   },
 ] as const
 
+/** Finished-part photos for the ads landing page. Kept off the full series detail module. */
+export const finishShots = [
+  {
+    src: '/selling/before-after-gears.jpg',
+    caption: 'Gear blanks — oxidized laser edge vs finished face',
+  },
+  {
+    src: '/selling/before-after-holes.jpg',
+    caption: 'Drilled plate — burrs removed, edges cleaned',
+  },
+  {
+    src: '/selling/before-after-weld.jpg',
+    caption: 'Bracket finish — raw cut vs brushed / rounded edge',
+  },
+] as const
+
 export const gritGuide = [
   { case: 'Heavy burrs', grit: '40 → 80' },
   { case: 'Typical laser parts', grit: '80 → 120' },

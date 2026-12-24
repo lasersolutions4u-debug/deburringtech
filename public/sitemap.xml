@@ -75,6 +75,15 @@
     <image:image>
       <image:loc>https://deburringtech.com/products/1000R.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/before-after-gears.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/before-after-holes.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/before-after-weld.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://deburringtech.com/products/bb/</loc>

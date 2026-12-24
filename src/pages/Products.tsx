@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
+import { OptimizedImage, imageSizes } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { ProductCard } from '../components/ProductCard'
 import { QuoteClose, quoteHref } from '../components/QuoteClose'
 import { Reveal } from '../components/Reveal'
-import { gritGuide, platforms, seriesCards } from '../data/productList'
+import { finishShots, gritGuide, platforms, seriesCards } from '../data/productList'
 import { phoneLink, site } from '../data/site'
 
 export function Products() {
@@ -49,6 +50,24 @@ export function Products() {
       </section>
 
       <section className="section band">
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">Finish</div>
+            <h2>Before and after the machine</h2>
+            <p>Laser-cut and fabricated parts after burr removal, edge cleaning, and rounding.</p>
+          </div>
+          <div className="gallery">
+            {finishShots.map((shot) => (
+              <figure key={shot.src}>
+                <OptimizedImage src={shot.src} alt={shot.caption} sizes={imageSizes.gallery} />
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container two-col">
           {platforms.map((p) => (
             <div className="panel" key={p.id}>
@@ -63,7 +82,7 @@ export function Products() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section band">
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Compare</div>
@@ -109,7 +128,7 @@ export function Products() {
         </div>
       </section>
 
-      <section className="section band">
+      <section className="section">
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Abrasives</div>
