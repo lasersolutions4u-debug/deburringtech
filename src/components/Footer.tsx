@@ -44,6 +44,8 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>
+            <a href={site.companyUrl}>{site.legalName}</a>
+            {' · '}
             {site.brand} · {site.domain}
           </span>
           <span>

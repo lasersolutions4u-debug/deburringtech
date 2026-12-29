@@ -385,6 +385,10 @@ ul {
   font-size: 0.9rem;
 }
 
+.footer-bottom a:hover {
+  color: var(--text);
+}
+
 .hero {
   position: relative;
   min-height: calc(100vh - var(--header-h));
