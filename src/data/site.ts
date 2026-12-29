@@ -10,6 +10,8 @@ export const site = {
   address: 'Jinan, Shandong, China',
   domain: 'deburringtech.com',
   origin: 'https://deburringtech.com',
+  legalName: 'Jinan Euchio Machinery Co., Ltd.',
+  companyUrl: 'https://www.euchio.com/',
   defaultOgImage: '/products/hero-application.jpg',
   locale: 'en_US',
 } as const

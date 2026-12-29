@@ -157,8 +157,29 @@ try {
     await writeFile(outFile, html, 'utf8')
     console.log(`prerendered ${route} -> ${path.relative(siteRoot, outFile)}`)
   }
+
+  const notFoundHtml = render('/404')
+  let notFoundPage = template.replace(
+    /<div id="root"><\/div>/,
+    `<div id="root">${notFoundHtml}</div>`,
+  )
+  notFoundPage = notFoundPage.replace(
+    /<title>[\s\S]*?<\/title>/,
+    '<title>Page not found</title>',
+  )
+  notFoundPage = notFoundPage.replace(
+    /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/,
+    '<meta name="robots" content="noindex, nofollow" />',
+  )
+  notFoundPage = notFoundPage.replace(
+    /\s*<link\s+rel="preload"\s+as="image"[\s\S]*?\/>/,
+    '',
+  )
+  const notFoundFile = path.join(distDir, '404.html')
+  await writeFile(notFoundFile, notFoundPage, 'utf8')
+  console.log(`prerendered /404 -> ${path.relative(siteRoot, notFoundFile)}`)
 } finally {
   await vite.close()
 }
 
-console.log(`Done. ${routes.length} routes prerendered.`)
+console.log(`Done. ${routes.length} routes prerendered, plus 404 fallback.`)
