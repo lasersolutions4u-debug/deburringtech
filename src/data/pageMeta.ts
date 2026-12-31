@@ -43,6 +43,12 @@ export const routeMetaList: RouteMeta[] = [
       'Laser blanking, electrical cabinets, elevator cladding, construction machinery, mechanical components, and flame-cut slag applications.',
   },
   {
+    path: '/blog',
+    title: `Deburring Process Notes ${brandSuffix}`,
+    description:
+      'Process notes on deburring laser-cut and flame-cut sheet metal. Buyer guides for series, table type, and dust collection stay on their own pages.',
+  },
+  {
     path: '/about',
     title: `About EUCHIO — Deburring Machine Manufacturer ${brandSuffix}`,
     description:

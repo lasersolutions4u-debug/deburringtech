@@ -20,6 +20,7 @@ export function Footer() {
             <Link to="/products">Product series</Link>
             <Link to="/advantages">Advantages</Link>
             <Link to="/applications">Applications</Link>
+            <Link to="/blog">Blog</Link>
             <Link to="/about">About</Link>
             <Link to="/contact">FAQ & contact</Link>
           </div>
