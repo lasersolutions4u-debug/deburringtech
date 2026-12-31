@@ -3,6 +3,7 @@ import { Layout } from './components/Layout'
 import { About } from './pages/About'
 import { Advantages } from './pages/Advantages'
 import { Applications } from './pages/Applications'
+import { Blog } from './pages/Blog'
 import { Contact } from './pages/Contact'
 import { ChooseSeries } from './pages/guides/ChooseSeries'
 import { LaserPlasmaCutParts } from './pages/guides/LaserPlasmaCutParts'
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="products/:id" element={<ProductDetail />} />
         <Route path="advantages" element={<Advantages />} />
         <Route path="applications" element={<Applications />} />
+        <Route path="blog" element={<Blog />} />
         <Route path="about" element={<About />} />
         <Route path="factory" element={<Navigate to="/about" replace />} />
         <Route path="contact" element={<Contact />} />
