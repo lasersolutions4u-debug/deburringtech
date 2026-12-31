@@ -1,3 +1,4 @@
+import { blogPosts } from './blog'
 import { seriesList } from './products'
 
 /** Canonical paths prerendered for SEO / GEO crawlers. */
@@ -7,6 +8,8 @@ export const prerenderRoutes = [
   ...seriesList.map((s) => `/products/${s.id}`),
   '/advantages',
   '/applications',
+  '/blog',
+  ...blogPosts.map((post) => `/blog/${post.slug}`),
   '/about',
   '/contact',
   '/guides/magnetic-vs-vacuum',

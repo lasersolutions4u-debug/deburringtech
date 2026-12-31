@@ -894,6 +894,10 @@ ul {
   color: var(--red);
 }
 
+.prose .table-wrap {
+  margin: 1rem 0 1.25rem;
+}
+
 .guide-link-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -925,6 +929,50 @@ ul {
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.45;
+}
+
+.blog-empty,
+.blog-card {
+  border: 1px solid var(--line);
+  background: var(--bg-panel);
+  padding: 1.35rem 1.4rem;
+}
+
+.blog-empty h3,
+.blog-card h3 {
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+
+.blog-empty p,
+.blog-card p {
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.blog-empty .btn-group {
+  margin-top: 1.25rem;
+}
+
+.blog-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.blog-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.7rem;
+  color: var(--steel);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.blog-card h3 a:hover {
+  color: var(--red);
 }
 
 .table-wrap {

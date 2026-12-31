@@ -14,6 +14,10 @@ const Advantages = lazy(() =>
 const Applications = lazy(() =>
   routeLoaders.applications().then((module) => ({ default: module.Applications })),
 )
+const Blog = lazy(() => routeLoaders.blog().then((module) => ({ default: module.Blog })))
+const BlogPost = lazy(() =>
+  routeLoaders.blogPost().then((module) => ({ default: module.BlogPost })),
+)
 const About = lazy(() => routeLoaders.about().then((module) => ({ default: module.About })))
 const Contact = lazy(() => routeLoaders.contact().then((module) => ({ default: module.Contact })))
 const MagneticVsVacuum = lazy(() =>
@@ -44,6 +48,8 @@ export default function App() {
           <Route path="products/:id" element={<ProductDetail />} />
           <Route path="advantages" element={<Advantages />} />
           <Route path="applications" element={<Applications />} />
+          <Route path="blog" element={<Blog />} />
+          <Route path="blog/:slug" element={<BlogPost />} />
           <Route path="about" element={<About />} />
           <Route path="factory" element={<Navigate to="/about" replace />} />
           <Route path="contact" element={<Contact />} />
