@@ -1,3 +1,4 @@
+import { blogPosts } from './blog'
 import { seriesList, seriesMetaTitle } from './products'
 import { site } from './site'
 
@@ -48,6 +49,11 @@ export const routeMetaList: RouteMeta[] = [
     description:
       'Process notes on deburring laser-cut and flame-cut sheet metal. Buyer guides for series, table type, and dust collection stay on their own pages.',
   },
+  ...blogPosts.map((post) => ({
+    path: `/blog/${post.slug}`,
+    title: `${post.title} ${brandSuffix}`,
+    description: post.summary,
+  })),
   {
     path: '/about',
     title: `About EUCHIO — Deburring Machine Manufacturer ${brandSuffix}`,

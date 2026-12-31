@@ -26,7 +26,7 @@ export function Blog() {
           <div className="eyebrow">Blog</div>
           <h1>Deburring process notes</h1>
           <p>
-            Articles on cutting residue, edge finish, and shop questions will appear here.
+            Process notes on cutting residue, edge finish, and shop questions.
             Buying decisions stay in the four buyer guides below.
           </p>
         </div>

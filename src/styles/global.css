@@ -894,6 +894,10 @@ ul {
   color: var(--red);
 }
 
+.prose .table-wrap {
+  margin: 1rem 0 1.25rem;
+}
+
 .guide-link-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

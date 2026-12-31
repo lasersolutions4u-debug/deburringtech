@@ -5,6 +5,7 @@ export const routeLoaders = {
   advantages: () => import('./pages/Advantages'),
   applications: () => import('./pages/Applications'),
   blog: () => import('./pages/Blog'),
+  blogPost: () => import('./pages/BlogPost'),
   about: () => import('./pages/About'),
   contact: () => import('./pages/Contact'),
   magneticVsVacuum: () => import('./pages/guides/MagneticVsVacuum'),
@@ -31,6 +32,7 @@ export function preloadForPath(pathname: string) {
   if (path === '/advantages') return routeLoaders.advantages()
   if (path === '/applications') return routeLoaders.applications()
   if (path === '/blog') return routeLoaders.blog()
+  if (path.startsWith('/blog/')) return routeLoaders.blogPost()
   if (path === '/about' || path === '/factory') return routeLoaders.about()
   if (path === '/contact') return routeLoaders.contact()
   if (path === '/guides/magnetic-vs-vacuum') return routeLoaders.magneticVsVacuum()
