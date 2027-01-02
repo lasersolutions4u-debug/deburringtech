@@ -87,21 +87,61 @@ export const seriesCards: SeriesCard[] = [
 export const platforms = [
   {
     id: 'magnetic',
-    title: 'Magnetic table',
+    suffix: '-M',
+    title: 'Marble Magnetic Platform',
     points: [
-      'Cost-effective holding for ferrous materials (e.g. carbon steel)',
-      'Marble base ground to ~0.05 mm flatness on magnetic machines',
-      'Not suitable for aluminum, copper, or austenitic stainless',
+      'For ferromagnetic metals such as carbon steel and iron',
+      'Marble base for ferrous hold-down',
     ],
   },
   {
     id: 'vacuum',
-    title: 'Vacuum table',
+    suffix: '-A',
+    title: 'Vacuum Adsorption Platform',
     points: [
-      'Holds aluminum, copper, stainless, and carbon steel',
-      '25 mm hole pitch standard; denser grids available for tiny parts',
-      'Requires a vacuum blower; preferred when budget allows',
+      'For carbon steel, stainless steel, copper, aluminum, and other metals',
+      'Standard hole pitch 25 mm; optional dense hole-grid for small or narrow workpieces',
     ],
+  },
+  {
+    id: 'combined',
+    suffix: 'Vacuum + magnetic',
+    title: 'Combined Vacuum + Magnetic Platform',
+    points: [
+      'Available for mixed-material production',
+      'Use when ferrous and non-ferrous parts share one line',
+    ],
+  },
+] as const
+
+export const vacuumPlatformHighlights = [
+  'Independent vacuum suction motor unit (e.g. MB-150X paired unit) with aviation plug-and-play power connection.',
+  'Optional dense hole-grid platform for small or narrow workpieces. Standard hole pitch is 25 mm.',
+  '10 mm thick custom white conveyor belt.',
+  'Conveyor platform precision-ground on a surface grinder for consistent bed flatness.',
+  'High-precision servo motor platform elevation control with 0.01 mm repeat positioning accuracy.',
+] as const
+
+export const vacuumPlatformShots = [
+  {
+    src: '/selling/vacuum-table-hole-pattern.jpg',
+    caption: 'Vacuum table hole grid — standard vs dense pattern, with steel ruler',
+    alt: 'Vacuum adsorption table showing standard and dense hole grids beside a steel ruler',
+  },
+  {
+    src: '/selling/mb-150x-vacuum-suction-motor.jpg',
+    caption: 'MB-150X vacuum suction motor unit — two studio views',
+    alt: 'MB-150X vacuum suction motor unit, two studio angles',
+  },
+  {
+    src: '/selling/vacuum-belt-10mm.jpg',
+    caption: '10 mm thick custom white conveyor belt',
+    alt: 'Close-up of a 10 mm thick custom white conveyor belt measured with a steel ruler',
+  },
+  {
+    src: '/selling/servo-platform-lift.jpg',
+    caption: 'High-precision servo motor platform lift — 0.01 mm repeat positioning accuracy',
+    alt: 'Servo motor platform lift mechanism for 0.01 mm repeat positioning accuracy',
   },
 ] as const
 

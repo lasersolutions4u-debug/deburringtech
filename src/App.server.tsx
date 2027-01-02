@@ -16,6 +16,7 @@ import { Privacy } from './pages/Privacy'
 import { ProductDetail } from './pages/ProductDetail'
 import { Products } from './pages/Products'
 import { Terms } from './pages/Terms'
+import { WetDustCollector } from './pages/WetDustCollector'
 
 /** Eager route tree for prerender. Client App lazy-loads non-landing pages. */
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="products" element={<Products />} />
+        <Route path="products/wet-dust-collector" element={<WetDustCollector />} />
         <Route path="products/:id" element={<ProductDetail />} />
         <Route path="advantages" element={<Advantages />} />
         <Route path="applications" element={<Applications />} />

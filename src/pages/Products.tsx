@@ -1,13 +1,21 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { OptimizedImage, imageSizes } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { ProductCard } from '../components/ProductCard'
 import { QuoteClose } from '../components/QuoteClose'
 import { QuoteForm } from '../components/QuoteForm'
 import { Reveal } from '../components/Reveal'
-import { finishShots, gritGuide, platforms, seriesCards } from '../data/productList'
+import {
+  finishShots,
+  gritGuide,
+  platforms,
+  seriesCards,
+  vacuumPlatformHighlights,
+  vacuumPlatformShots,
+} from '../data/productList'
 import { mailtoLink, site, whatsappLink } from '../data/site'
+import { wetDustCollector } from '../data/wetDustCollector'
 import { resolveSeriesCode, scrollToQuoteForm } from '../lib/quote'
 
 const quoteFacts = [
@@ -113,6 +121,120 @@ export function Products() {
               </Reveal>
             ))}
           </div>
+          <p className="hold-down-hint">
+            Comparing series? Hold-down is specified with the machine:{' '}
+            <a href="#vacuum-table">marble magnetic (-M), vacuum adsorption (-A), or combined</a>
+            {' · '}
+            <a href="#auxiliary-equipment">MB-075C wet dust collector</a>
+          </p>
+        </div>
+      </section>
+
+      <section className="section band" id="vacuum-table">
+        <span id="hold-down" className="anchor-alias" />
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">Hold-down</div>
+            <h2>Workpiece hold-down: vacuum & magnetic platforms</h2>
+            <p>
+              Choose the platform with the series. Magnetic for ferrous plate, vacuum for mixed
+              metals, or a combined table when both run on one line.
+            </p>
+          </div>
+          <div className="card-grid hold-down-options">
+            {platforms.map((p) => (
+              <div className="panel" key={p.id}>
+                <div className="code">{p.suffix}</div>
+                <h3>{p.title}</h3>
+                <ul className="feature-list">
+                  {p.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <ul className="feature-list hold-down-specs">
+            {vacuumPlatformHighlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <div className="gallery hold-down-gallery">
+            {vacuumPlatformShots.map((shot) => (
+              <figure key={shot.src}>
+                <OptimizedImage
+                  src={shot.src}
+                  alt={shot.alt}
+                  sizes={imageSizes.gallery}
+                  className={shot.src.includes('mb-150x') ? 'studio-photo' : undefined}
+                />
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="btn-group" style={{ marginTop: '1.5rem' }}>
+            <a
+              className="btn btn-primary"
+              href="#quote"
+              onClick={(event) => {
+                event.preventDefault()
+                quoteSeries(series)
+              }}
+            >
+              Quote a platform with the machine
+            </a>
+            <Link to="/guides/magnetic-vs-vacuum" className="btn btn-ghost">
+              Magnetic vs vacuum
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="auxiliary-equipment">
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">Auxiliary equipment</div>
+            <h2>Wet dust collector</h2>
+            <p>
+              Standalone {wetDustCollector.code} water cyclone collector for deburring dust.
+              Quoted with the machine or as a separate inquiry.
+            </p>
+          </div>
+          <article className="product-card product-card-quote auxiliary-card">
+            <Link to={wetDustCollector.path} className="product-card-link">
+              <figure>
+                <OptimizedImage
+                  src={wetDustCollector.image}
+                  alt="MB-075C water cyclone wet dust collector, three studio views"
+                  sizes={imageSizes.card}
+                  className="studio-photo"
+                />
+              </figure>
+              <div className="body">
+                <div className="code">{wetDustCollector.code}</div>
+                <h3>{wetDustCollector.name}</h3>
+                <p>{wetDustCollector.summary}</p>
+                <div className="meta">
+                  {wetDustCollector.keySpecs.map((spec) => spec.value).join(' · ')}
+                </div>
+              </div>
+            </Link>
+            <div className="product-card-actions auxiliary-card-actions">
+              <Link to={wetDustCollector.path} className="btn btn-ghost">
+                View details
+              </Link>
+              <a
+                className="btn btn-primary"
+                href="#quote"
+                onClick={(event) => {
+                  event.preventDefault()
+                  quoteSeries(wetDustCollector.quoteValue)
+                }}
+              >
+                Get a quote
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -135,21 +257,6 @@ export function Products() {
       </section>
 
       <section className="section">
-        <div className="container two-col">
-          {platforms.map((p) => (
-            <div className="panel" key={p.id}>
-              <h3>{p.title}</h3>
-              <ul className="feature-list">
-                {p.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section band">
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Compare</div>
@@ -195,7 +302,7 @@ export function Products() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section band">
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Abrasives</div>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { seriesCards } from '../data/productList'
+import { wetDustCollector } from '../data/wetDustCollector'
 import { mailtoLink, site, whatsappLink } from '../data/site'
 import { reportContactConversion, reportQuoteFormStart } from '../lib/ads'
 import { submitQuoteInquiry } from '../lib/forms'
@@ -142,7 +143,7 @@ export function QuoteForm({
 
       {showSeriesSelect ? (
         <label>
-          Machine series <span className="field-optional">optional</span>
+          Series / equipment <span className="field-optional">optional</span>
           <select
             name="series"
             value={selectedSeries || 'Not sure'}
@@ -157,6 +158,7 @@ export function QuoteForm({
                 {item.code} — {item.name}
               </option>
             ))}
+            <option value={wetDustCollector.quoteValue}>{wetDustCollector.quoteValue}</option>
           </select>
         </label>
       ) : selectedSeries ? (

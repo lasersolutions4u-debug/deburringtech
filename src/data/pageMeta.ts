@@ -1,6 +1,7 @@
 import { blogPosts } from './blog'
 import { seriesList, seriesMetaTitle } from './products'
 import { site } from './site'
+import { wetDustCollector } from './wetDustCollector'
 
 export type RouteMeta = {
   title: string
@@ -31,6 +32,12 @@ export const routeMetaList: RouteMeta[] = [
     description: s.summary,
     image: s.image,
   })),
+  {
+    path: wetDustCollector.path,
+    title: `MB-075C Water Cyclone Wet Dust Collector ${brandSuffix}`,
+    description: wetDustCollector.summary,
+    image: wetDustCollector.image,
+  },
   {
     path: '/advantages',
     title: `Advantages of EUCHIO Deburring Machines ${brandSuffix}`,
