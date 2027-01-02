@@ -2,21 +2,21 @@
 export const wetDustCollector = {
   id: 'wet-dust-collector',
   path: '/products/wet-dust-collector',
-  code: 'MB-075C',
-  quoteValue: 'Wet Dust Collector (MB-075C)',
-  quoteHref: '/products/?series=MB-075C#quote',
-  name: 'MB-075C Wet Dust Collector',
-  cardTitle: 'MB-075C Wet Dust Collector',
-  image: '/products/mb-075c-wet-dust-collector.jpg',
-  metaTitle: 'Wet Dust Collector for Metal Deburring Machines | MB-075C',
+  code: '075C',
+  quoteValue: 'Wet Dust Collector (075C)',
+  quoteHref: '/products/?series=075C#quote',
+  name: '075C Wet Dust Collector',
+  cardTitle: '075C Wet Dust Collector',
+  image: '/products/075c-wet-dust-collector.jpg',
+  metaTitle: 'Wet Dust Collector for Metal Deburring Machines | 075C',
   metaDescription:
-    'MB-075C wet dust collector for metal deburring machines: a 7.5 kW water cyclone wet dust collection system with 6,300 m³/h airflow. Request a quote.',
+    '075C wet dust collector for metal deburring machines: a 7.5 kW water cyclone wet dust collection system with 6,300 m³/h airflow. Request a quote.',
   cardSummary:
-    'The MB-075C is a wet dust collector for metal dust from carbon steel, stainless steel, and aluminum deburring. It is a water cyclone wet dust collection system with a 7.5 kW fan, 6,300 m³/h air handling capacity, and 99.99% filtration efficiency at 0.3 μm. A plug-and-play aviation power connector simplifies installation.',
+    'The 075C is a wet dust collector for metal dust from carbon steel, stainless steel, and aluminum deburring. It is a water cyclone wet dust collection system with a 7.5 kW fan, 6,300 m³/h air handling capacity, and 99.99% filtration efficiency at 0.3 μm. A plug-and-play aviation power connector simplifies installation.',
   heroIntro:
-    'The MB-075C is a wet dust collector for sheet metal deburring machines. This water cyclone wet dust collection system captures metal dust in water, with a 7.5 kW fan, 6,300 m³/h air handling capacity, and 99.99% filtration efficiency at 0.3 μm.',
+    'The 075C is a wet dust collector for sheet metal deburring machines. This water cyclone wet dust collection system captures metal dust in water, with a 7.5 kW fan, 6,300 m³/h air handling capacity, and 99.99% filtration efficiency at 0.3 μm.',
   summary:
-    'The MB-075C is a wet dust collector for sheet metal deburring machines. This water cyclone wet dust collection system captures metal dust in water, with a 7.5 kW fan, 6,300 m³/h air handling capacity, and 99.99% filtration efficiency at 0.3 μm.',
+    'The 075C is a wet dust collector for sheet metal deburring machines. This water cyclone wet dust collection system captures metal dust in water, with a 7.5 kW fan, 6,300 m³/h air handling capacity, and 99.99% filtration efficiency at 0.3 μm.',
   keySpecs: [
     { label: 'Fan Motor Power', value: '7.5 kW' },
     { label: 'Air Handling Capacity', value: '6,300 m³/h' },
@@ -24,7 +24,7 @@ export const wetDustCollector = {
     { label: 'Water Injection Capacity', value: '350 L' },
   ],
   specs: [
-    { label: 'Model', value: 'MB-075C' },
+    { label: 'Model', value: '075C' },
     { label: 'Fan Motor Power', value: '7.5 kW' },
     { label: 'Air Handling Capacity', value: '6,300 m³/h' },
     { label: 'Total Pressure', value: '2,300 Pa' },

@@ -696,12 +696,16 @@ ul {
 }
 
 .product-card figure:has(img.studio-photo) {
-  background: #f4f6f8;
+  background: #fff;
 }
 
 .product-card img.studio-photo {
   object-fit: contain;
-  background: #f4f6f8;
+  background: #fff;
+}
+
+.product-card:hover img.studio-photo {
+  transform: none;
 }
 
 .product-card picture,
@@ -893,13 +897,13 @@ ul {
 .split img.studio-photo {
   height: auto;
   max-height: none;
-  background: #f4f6f8;
+  background: #fff;
 }
 
 .split img.studio-photo,
 .hold-down-gallery img.studio-photo {
   object-fit: contain;
-  background: #f4f6f8;
+  background: #fff;
 }
 
 .table-wrap.spec-table table {
@@ -1396,7 +1400,11 @@ td {
 
 .gallery.hold-down-gallery img.studio-photo {
   object-fit: contain;
-  background: #f4f6f8;
+  background: #fff;
+}
+
+.gallery.hold-down-gallery figure:hover img.studio-photo {
+  transform: none;
 }
 
 .process-steps {

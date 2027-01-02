@@ -16,7 +16,7 @@ EUCHIO DeburringTech is a China-based OEM (Jinan, Shandong) selling English-firs
 
 ## Auxiliary equipment
 
-- [MB-075C Wet Dust Collector](https://deburringtech.com/products/wet-dust-collector/): wet dust collector for metal deburring machines; 7.5 kW water cyclone wet dust collection system, 6,300 m³/h airflow
+- [075C Wet Dust Collector](https://deburringtech.com/products/wet-dust-collector/): wet dust collector for metal deburring machines; 7.5 kW water cyclone wet dust collection system, 6,300 m³/h airflow
 
 ## Key specs (typical)
 
@@ -43,7 +43,7 @@ Laser cutting shops, stainless enclosure makers, elevator & cabinet fabricators,
 
 - [Home](https://deburringtech.com/)
 - [All products](https://deburringtech.com/products/)
-- [MB-075C Wet Dust Collector](https://deburringtech.com/products/wet-dust-collector/)
+- [075C Wet Dust Collector](https://deburringtech.com/products/wet-dust-collector/)
 - [Why EUCHIO / advantages](https://deburringtech.com/advantages/)
 - [Applications by industry](https://deburringtech.com/applications/)
 - [Blog](https://deburringtech.com/blog/)

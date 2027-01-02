@@ -76,19 +76,19 @@
       <image:loc>https://deburringtech.com/products/1000R.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://deburringtech.com/selling/vacuum-table-hole-pattern.jpg</image:loc>
+      <image:loc>https://deburringtech.com/products/075c-wet-dust-collector.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://deburringtech.com/selling/mb-150x-vacuum-suction-motor.jpg</image:loc>
+      <image:loc>https://deburringtech.com/selling/150x-vacuum-suction-motor.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://deburringtech.com/selling/vacuum-table-hole-pattern.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://deburringtech.com/selling/vacuum-belt-10mm.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://deburringtech.com/selling/servo-platform-lift.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://deburringtech.com/products/mb-075c-wet-dust-collector.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://deburringtech.com/selling/before-after-gears.jpg</image:loc>
@@ -205,7 +205,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://deburringtech.com/products/mb-075c-wet-dust-collector.jpg</image:loc>
+      <image:loc>https://deburringtech.com/products/075c-wet-dust-collector.jpg</image:loc>
     </image:image>
   </url>
   <url>

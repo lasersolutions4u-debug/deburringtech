@@ -29,11 +29,11 @@ export function WetDustCollector() {
             ]}
           />
           <div className="eyebrow">Auxiliary Equipment · Wet Dust Collection</div>
-          <h1>MB-075C Wet Dust Collector for Sheet Metal Deburring</h1>
+          <h1>075C Wet Dust Collector for Sheet Metal Deburring</h1>
           <p>{wetDustCollector.heroIntro}</p>
           <div className="btn-group page-hero-actions">
             <Link to={quoteTo} className="btn btn-primary">
-              Request a quote for MB-075C
+              Request a quote for 075C
             </Link>
             <Link to="/guides/wet-vs-dry-dust" className="btn btn-ghost">
               Compare wet vs. dry dust collection for metal deburring
@@ -46,7 +46,7 @@ export function WetDustCollector() {
         <div className="container split">
           <OptimizedImage
             src={wetDustCollector.image}
-            alt="MB-075C wet dust collector, three studio views"
+            alt="075C wet dust collector on a white studio background"
             sizes={imageSizes.split}
             priority
             className="studio-photo"
@@ -168,10 +168,10 @@ export function WetDustCollector() {
       <section className="section cta-band">
         <div className="container cta-band-inner">
           <div className="eyebrow">Quote</div>
-          <h2 className="section-title">Request a quote for MB-075C</h2>
+          <h2 className="section-title">Request a quote for 075C</h2>
           <div className="btn-group">
             <Link to={quoteTo} className="btn btn-primary">
-              Request a quote for MB-075C
+              Request a quote for 075C
             </Link>
             <Link to="/guides/wet-vs-dry-dust" className="btn btn-ghost">
               Compare wet vs. dry dust collection for metal deburring
