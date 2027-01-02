@@ -180,14 +180,14 @@ export const productsPageExtraCards = [
 
 export const vacuumPlatformShots = [
   {
-    src: '/selling/vacuum-table-hole-pattern.jpg',
-    caption: 'Vacuum table hole grid — standard vs dense pattern, with steel ruler',
-    alt: 'Vacuum adsorption table showing standard and dense hole grids beside a steel ruler',
+    src: '/selling/vacuum-conveyor-belt-outlet.jpg',
+    caption: 'Perforated white vacuum conveyor belt at machine outlet',
+    alt: 'Perforated white vacuum conveyor belt at machine outlet',
   },
   {
-    src: '/selling/150x-vacuum-suction-motor.jpg',
-    caption: '150X vacuum suction motor unit',
-    alt: '150X vacuum suction motor unit on a white studio background',
+    src: '/selling/150x-vacuum-suction-workshop.jpg',
+    caption: '150X vacuum suction motor units with vertical exhaust ducts',
+    alt: '150X vacuum suction motor units with vertical exhaust ducts',
   },
   {
     src: '/selling/vacuum-belt-10mm.jpg',
