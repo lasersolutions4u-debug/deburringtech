@@ -100,7 +100,7 @@ export const platforms = [
     title: 'Vacuum Table (-A)',
     points: [
       'Vacuum hold-down for non-magnetic and mixed metals, including stainless steel, aluminum, copper, and carbon steel.',
-      'A separate vacuum suction fan, the paired MB-150X, draws parts down onto the conveyor belt. The fan uses a plug-and-play aviation power connector.',
+      'A separate vacuum suction fan, the paired 150X, draws parts down onto the conveyor belt. The fan uses a plug-and-play aviation power connector.',
     ],
   },
   {
@@ -131,7 +131,7 @@ export const vacuumPlatformHighlights = [
     text: 'A servo motor controls platform lift, with 0.01 mm repeat positioning accuracy.',
   },
   {
-    title: 'Paired Vacuum Suction Fan (MB-150X)',
+    title: 'Paired Vacuum Suction Fan (150X)',
     text: 'The external vacuum suction fan connects with a plug-and-play aviation power connector.',
   },
 ] as const
@@ -153,26 +153,27 @@ export const productsPageExtraCards = [
   {
     id: 'wet-dust-collector',
     code: 'WET DUST COLLECTOR',
-    name: 'MB-075C — Water Cyclone Wet Dust Collector',
+    name: '075C — Water Cyclone Wet Dust Collector',
     process: '7.5 kW · 6,300 m³/h · 99.99% @ 0.3 μm',
     summary:
       'Water cyclone wet dust collector for metal dust from carbon steel, stainless steel, and aluminum deburring.',
-    image: '/products/mb-075c-wet-dust-collector.jpg',
+    image: '/products/075c-wet-dust-collector.jpg',
     href: '/products/wet-dust-collector/',
-    imageAlt: 'MB-075C water cyclone wet dust collector, three studio views',
+    imageAlt: '075C water cyclone wet dust collector on a white studio background',
     imageClassName: 'studio-photo',
-    quoteLabel: 'Quote MB-075C',
+    quoteLabel: 'Quote 075C',
   },
   {
     id: 'vacuum-table',
     code: 'WORKPIECE HOLD-DOWN',
     name: 'Vacuum Table — Hold-Down Platform',
-    process: 'Standard 25 mm grid · Optional dense pattern · MB-150X fan',
+    process: 'Standard 25 mm grid · Optional dense pattern · 150X fan',
     summary:
       'Vacuum hold-down for non-magnetic aluminum, stainless steel, copper, and mixed metals, with a standard 25 mm hole grid and optional dense pattern.',
-    image: '/selling/vacuum-table-hole-pattern.jpg',
+    image: '/selling/150x-vacuum-suction-motor.jpg',
     href: '#vacuum-table',
-    imageAlt: 'Vacuum adsorption table showing standard and dense hole grids beside a steel ruler',
+    imageAlt: '150X vacuum suction motor unit on a white studio background',
+    imageClassName: 'studio-photo',
     quoteLabel: 'Quote Vacuum Table',
   },
 ] as const
@@ -184,9 +185,9 @@ export const vacuumPlatformShots = [
     alt: 'Vacuum adsorption table showing standard and dense hole grids beside a steel ruler',
   },
   {
-    src: '/selling/mb-150x-vacuum-suction-motor.jpg',
-    caption: 'MB-150X vacuum suction motor unit — two studio views',
-    alt: 'MB-150X vacuum suction motor unit, two studio angles',
+    src: '/selling/150x-vacuum-suction-motor.jpg',
+    caption: '150X vacuum suction motor unit',
+    alt: '150X vacuum suction motor unit on a white studio background',
   },
   {
     src: '/selling/vacuum-belt-10mm.jpg',

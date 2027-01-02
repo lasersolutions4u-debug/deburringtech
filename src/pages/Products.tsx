@@ -194,7 +194,7 @@ export function Products() {
                   src={shot.src}
                   alt={shot.alt}
                   sizes={imageSizes.gallery}
-                  className={shot.src.includes('mb-150x') ? 'studio-photo' : undefined}
+                  className={shot.src.includes('150x-vacuum-suction-motor') ? 'studio-photo' : undefined}
                 />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
@@ -223,7 +223,7 @@ export function Products() {
           </p>
           <p className="hold-down-links">
             For dust collection on the same line, see the{' '}
-            <Link to="/products/wet-dust-collector/">MB-075C wet dust collector</Link>.
+            <Link to="/products/wet-dust-collector/">075C wet dust collector</Link>.
           </p>
         </div>
       </section>
@@ -243,7 +243,7 @@ export function Products() {
             ))}
           </ul>
           <p className="hold-down-links">
-            <Link to="/products/wet-dust-collector/">View MB-075C wet dust collector details</Link>
+            <Link to="/products/wet-dust-collector/">View 075C wet dust collector details</Link>
           </p>
         </div>
       </section>
