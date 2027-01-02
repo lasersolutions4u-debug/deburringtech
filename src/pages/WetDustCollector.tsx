@@ -3,18 +3,17 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { JsonLd } from '../components/JsonLd'
 import { imageSizes, OptimizedImage } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
-import { wetDustCollector } from '../data/wetDustCollector'
+import { euchioDeburringCategoryUrl, wetDustCollector } from '../data/wetDustCollector'
 import { wetDustCollectorSchema } from '../data/schema'
-import { productsQuoteHref } from '../lib/quote'
 
-const quoteTo = productsQuoteHref(wetDustCollector.quoteValue)
+const quoteTo = wetDustCollector.quoteHref
 
 export function WetDustCollector() {
   return (
     <>
       <PageMeta
-        title="MB-075C Water Cyclone Wet Dust Collector"
-        description={wetDustCollector.summary}
+        title={wetDustCollector.metaTitle}
+        description={wetDustCollector.metaDescription}
         path={wetDustCollector.path}
         image={wetDustCollector.image}
         type="product"
@@ -29,15 +28,15 @@ export function WetDustCollector() {
               { label: wetDustCollector.code },
             ]}
           />
-          <div className="eyebrow">{wetDustCollector.code}</div>
-          <h1>{wetDustCollector.name}</h1>
-          <p>{wetDustCollector.summary}</p>
+          <div className="eyebrow">Auxiliary Equipment · Wet Dust Collection</div>
+          <h1>MB-075C Wet Dust Collector for Sheet Metal Deburring</h1>
+          <p>{wetDustCollector.heroIntro}</p>
           <div className="btn-group page-hero-actions">
             <Link to={quoteTo} className="btn btn-primary">
-              Get a quote for {wetDustCollector.code}
+              Request a quote for MB-075C
             </Link>
-            <Link to="/products" className="btn btn-ghost">
-              All products
+            <Link to="/guides/wet-vs-dry-dust" className="btn btn-ghost">
+              Compare wet vs. dry dust collection for metal deburring
             </Link>
           </div>
         </div>
@@ -47,20 +46,15 @@ export function WetDustCollector() {
         <div className="container split">
           <OptimizedImage
             src={wetDustCollector.image}
-            alt="MB-075C water cyclone wet dust collector, three studio views"
+            alt="MB-075C wet dust collector, three studio views"
             sizes={imageSizes.split}
             priority
             className="studio-photo"
           />
           <div>
-            <div className="eyebrow">Auxiliary equipment</div>
-            <h2 className="section-title">Wet collection for deburring dust</h2>
-            <p className="section-copy">
-              Jinan Euchio Machinery Co., Ltd. supplies the {wetDustCollector.code} water
-              cyclone wet dust collector as auxiliary equipment for EUCHIO sheet-metal
-              deburring lines. Coarse abrasive dust is captured in water rather than on dry
-              cartridge filters.
-            </p>
+            <div className="eyebrow">Auxiliary Equipment</div>
+            <h2 className="section-title">Why Use a Wet Dust Collector for Metal Deburring?</h2>
+            <p className="section-copy">{wetDustCollector.whyWet}</p>
             <ul className="feature-list">
               {wetDustCollector.keySpecs.map((spec) => (
                 <li key={spec.label}>
@@ -68,14 +62,6 @@ export function WetDustCollector() {
                 </li>
               ))}
             </ul>
-            <div className="btn-group" style={{ marginTop: '1.5rem' }}>
-              <Link to={quoteTo} className="btn btn-primary">
-                Request a quote
-              </Link>
-              <Link to="/guides/wet-vs-dry-dust" className="btn btn-ghost">
-                Wet vs dry dust
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -83,12 +69,48 @@ export function WetDustCollector() {
       <section className="section band">
         <div className="container">
           <div className="section-head">
+            <div className="eyebrow">Process</div>
+            <h2>How the Water Cyclone Wet Dust Collector Works</h2>
+            <p>{wetDustCollector.workingPrincipleIntro}</p>
+          </div>
+          <ol className="principle-steps">
+            {wetDustCollector.workingPrinciple.map((step) => (
+              <li key={step.title}>
+                <strong>{step.title}</strong>
+                <span>{step.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container" style={{ maxWidth: '48rem' }}>
+          <div className="eyebrow">Aluminum and mixed metals</div>
+          <h2 className="section-title">Wet Dust Collection for Aluminum and Mixed-Metal Deburring</h2>
+          <p className="section-copy">{wetDustCollector.aluminumCopy}</p>
+          <p className="section-copy">
+            For non-magnetic parts such as aluminum, workpiece hold-down is a separate choice. See the{' '}
+            <Link to="/products/#vacuum-table">vacuum table hold-down options</Link> on the products
+            page.
+          </p>
+        </div>
+      </section>
+
+      <section className="section band">
+        <div className="container">
+          <div className="section-head">
             <div className="eyebrow">Specs</div>
-            <h2>Technical parameters</h2>
-            <p>Verified {wetDustCollector.code} values. Final configuration is confirmed on the quotation.</p>
+            <h2>Specifications</h2>
           </div>
           <div className="table-wrap spec-table">
             <table>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Specification</th>
+                </tr>
+              </thead>
               <tbody>
                 {wetDustCollector.specs.map((row) => (
                   <tr key={row.label}>
@@ -103,44 +125,40 @@ export function WetDustCollector() {
       </section>
 
       <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <div className="eyebrow">Process</div>
-            <h2>How the water cyclone captures dust</h2>
-            <p>Three stages: impact on the water surface, wet spray in the impeller channel, then droplet separation.</p>
-          </div>
-          <ol className="principle-steps">
-            {wetDustCollector.workingPrinciple.map((step, i) => (
-              <li key={step.slice(0, 40)}>
-                <strong>Step {i + 1}</strong>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section band">
         <div className="container two-col">
           <div className="panel">
-            <h3>Installation</h3>
+            <h3>Installation and Maintenance</h3>
             <ul className="feature-list">
               {wetDustCollector.installHighlights.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item.title}>
+                  <strong>{item.title}</strong>: {item.text}
+                </li>
               ))}
             </ul>
           </div>
           <div className="panel">
-            <h3>Related pages</h3>
+            <h3>Related Resources</h3>
             <ul className="feature-list">
               <li>
-                <Link to="/guides/wet-vs-dry-dust">Wet vs dry dust collection for deburring</Link>
+                <Link to="/guides/wet-vs-dry-dust">
+                  Compare wet vs. dry dust collection for metal deburring
+                </Link>
               </li>
               <li>
-                <Link to="/products/#auxiliary-equipment">Auxiliary equipment on the products page</Link>
+                <Link to="/products/#vacuum-table">
+                  Vacuum table and magnetic table hold-down options
+                </Link>
               </li>
               <li>
-                <Link to={quoteTo}>Quote form with {wetDustCollector.quoteValue} selected</Link>
+                For the deburring lines this collector is meant to serve, see the{' '}
+                <a
+                  href={euchioDeburringCategoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  sheet metal deburring and surface treatment machines
+                </a>
+                .
               </li>
             </ul>
           </div>
@@ -150,17 +168,13 @@ export function WetDustCollector() {
       <section className="section cta-band">
         <div className="container cta-band-inner">
           <div className="eyebrow">Quote</div>
-          <h2 className="section-title">Ask for the {wetDustCollector.code} with your machine.</h2>
-          <p className="section-copy">
-            Name and email are enough. We reply within 24 hours with a quotation from Jinan
-            Euchio Machinery Co., Ltd.
-          </p>
+          <h2 className="section-title">Request a quote for MB-075C</h2>
           <div className="btn-group">
             <Link to={quoteTo} className="btn btn-primary">
-              Get a quote
+              Request a quote for MB-075C
             </Link>
             <Link to="/guides/wet-vs-dry-dust" className="btn btn-ghost">
-              Wet vs dry dust
+              Compare wet vs. dry dust collection for metal deburring
             </Link>
           </div>
         </div>

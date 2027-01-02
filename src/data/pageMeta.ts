@@ -34,8 +34,8 @@ export const routeMetaList: RouteMeta[] = [
   })),
   {
     path: wetDustCollector.path,
-    title: `MB-075C Water Cyclone Wet Dust Collector ${brandSuffix}`,
-    description: wetDustCollector.summary,
+    title: `${wetDustCollector.metaTitle} ${brandSuffix}`,
+    description: wetDustCollector.metaDescription,
     image: wetDustCollector.image,
   },
   {

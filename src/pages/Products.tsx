@@ -15,7 +15,7 @@ import {
   vacuumPlatformShots,
 } from '../data/productList'
 import { mailtoLink, site, whatsappLink } from '../data/site'
-import { wetDustCollector } from '../data/wetDustCollector'
+import { euchioDeburringCategoryUrl, wetDustCollector } from '../data/wetDustCollector'
 import { resolveSeriesCode, scrollToQuoteForm } from '../lib/quote'
 
 const quoteFacts = [
@@ -122,10 +122,9 @@ export function Products() {
             ))}
           </div>
           <p className="hold-down-hint">
-            Comparing series? Hold-down is specified with the machine:{' '}
-            <a href="#vacuum-table">marble magnetic (-M), vacuum adsorption (-A), or combined</a>
+            <a href="#vacuum-table">Vacuum Table and Magnetic Table Hold-Down Options</a>
             {' · '}
-            <a href="#auxiliary-equipment">MB-075C wet dust collector</a>
+            <a href="#auxiliary-equipment">MB-075C Wet Dust Collector</a>
           </p>
         </div>
       </section>
@@ -134,11 +133,13 @@ export function Products() {
         <span id="hold-down" className="anchor-alias" />
         <div className="container">
           <div className="section-head">
-            <div className="eyebrow">Hold-down</div>
-            <h2>Workpiece hold-down: vacuum & magnetic platforms</h2>
+            <div className="eyebrow">Workpiece Hold-Down</div>
+            <h2>Vacuum Table and Magnetic Table Hold-Down Options</h2>
             <p>
-              Choose the platform with the series. Magnetic for ferrous plate, vacuum for mixed
-              metals, or a combined table when both run on one line.
+              The hold-down platform keeps sheet metal parts flat and stable under abrasive belts
+              and rotary brushes. Deburring machines can be configured with a marble magnetic table
+              (-M), a vacuum table (-A), or a combined vacuum and magnetic table, depending on your
+              material mix and part size.
             </p>
           </div>
           <div className="card-grid hold-down-options">
@@ -156,7 +157,9 @@ export function Products() {
           </div>
           <ul className="feature-list hold-down-specs">
             {vacuumPlatformHighlights.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item.title}>
+                <strong>{item.title}</strong>: {item.text}
+              </li>
             ))}
           </ul>
           <div className="gallery hold-down-gallery">
@@ -181,24 +184,30 @@ export function Products() {
                 quoteSeries(series)
               }}
             >
-              Quote a platform with the machine
+              Request a platform recommendation
             </a>
             <Link to="/guides/magnetic-vs-vacuum" className="btn btn-ghost">
-              Magnetic vs vacuum
+              Compare magnetic vs. vacuum tables for deburring machines
             </Link>
           </div>
+          <p className="hold-down-links">
+            These hold-down platforms are used on{' '}
+            <a href={euchioDeburringCategoryUrl} target="_blank" rel="noopener noreferrer">
+              deburring and surface treatment machines from Jinan Euchio Machinery Co., Ltd.
+            </a>
+          </p>
+          <p className="hold-down-links">
+            For dust collection on the same line, see the{' '}
+            <Link to="/products/wet-dust-collector/">MB-075C wet dust collector</Link>.
+          </p>
         </div>
       </section>
 
       <section className="section" id="auxiliary-equipment">
         <div className="container">
           <div className="section-head">
-            <div className="eyebrow">Auxiliary equipment</div>
-            <h2>Wet dust collector</h2>
-            <p>
-              Standalone {wetDustCollector.code} water cyclone collector for deburring dust.
-              Quoted with the machine or as a separate inquiry.
-            </p>
+            <div className="eyebrow">Auxiliary Equipment</div>
+            <h2>Wet Dust Collector for Metal Deburring</h2>
           </div>
           <article className="product-card product-card-quote auxiliary-card">
             <Link to={wetDustCollector.path} className="product-card-link">
@@ -212,16 +221,16 @@ export function Products() {
               </figure>
               <div className="body">
                 <div className="code">{wetDustCollector.code}</div>
-                <h3>{wetDustCollector.name}</h3>
-                <p>{wetDustCollector.summary}</p>
+                <h3>{wetDustCollector.cardTitle}</h3>
+                <p>{wetDustCollector.cardSummary}</p>
                 <div className="meta">
-                  {wetDustCollector.keySpecs.map((spec) => spec.value).join(' · ')}
+                  {wetDustCollector.keySpecs.map((spec) => `${spec.label}: ${spec.value}`).join(' · ')}
                 </div>
               </div>
             </Link>
             <div className="product-card-actions auxiliary-card-actions">
               <Link to={wetDustCollector.path} className="btn btn-ghost">
-                View details
+                View MB-075C wet dust collector details
               </Link>
               <a
                 className="btn btn-primary"

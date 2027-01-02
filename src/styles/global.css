@@ -794,10 +794,18 @@ ul {
   font-size: 0.95rem;
 }
 
-.hold-down-hint a {
+.hold-down-hint a,
+.hold-down-links a,
+.section-copy a {
   color: var(--text);
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+
+.hold-down-links {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  max-width: 46rem;
 }
 
 .anchor-alias {
@@ -824,7 +832,7 @@ ul {
 }
 
 .auxiliary-card {
-  max-width: 28rem;
+  max-width: 40rem;
 }
 
 .auxiliary-card figure {
@@ -833,7 +841,7 @@ ul {
 
 .auxiliary-card-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 0.65rem;
 }
 
@@ -1757,8 +1765,7 @@ td {
   .gallery,
   .stats,
   .guide-link-grid,
-  .gallery.hold-down-gallery,
-  .auxiliary-card-actions {
+  .gallery.hold-down-gallery {
     grid-template-columns: 1fr;
   }
 

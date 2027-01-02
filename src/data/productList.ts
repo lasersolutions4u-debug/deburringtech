@@ -88,38 +88,52 @@ export const platforms = [
   {
     id: 'magnetic',
     suffix: '-M',
-    title: 'Marble Magnetic Platform',
+    title: 'Magnetic Table (-M)',
     points: [
-      'For ferromagnetic metals such as carbon steel and iron',
-      'Marble base for ferrous hold-down',
+      'Marble magnetic table for carbon steel and other ferromagnetic sheet metal.',
+      'Holds flat ferrous parts magnetically, without a separate vacuum fan.',
     ],
   },
   {
     id: 'vacuum',
     suffix: '-A',
-    title: 'Vacuum Adsorption Platform',
+    title: 'Vacuum Table (-A)',
     points: [
-      'For carbon steel, stainless steel, copper, aluminum, and other metals',
-      'Standard hole pitch 25 mm; optional dense hole-grid for small or narrow workpieces',
+      'Vacuum hold-down for non-magnetic and mixed metals, including stainless steel, aluminum, copper, and carbon steel.',
+      'A separate vacuum suction fan, the paired MB-150X, draws parts down onto the conveyor belt. The fan uses a plug-and-play aviation power connector.',
     ],
   },
   {
     id: 'combined',
     suffix: 'Vacuum + magnetic',
-    title: 'Combined Vacuum + Magnetic Platform',
+    title: 'Combined Vacuum and Magnetic Table',
     points: [
-      'Available for mixed-material production',
-      'Use when ferrous and non-ferrous parts share one line',
+      'Combines vacuum hold-down and magnetic clamping for shops that run ferrous and non-ferrous sheet metal on the same line.',
     ],
   },
 ] as const
 
 export const vacuumPlatformHighlights = [
-  'Independent vacuum suction motor unit (e.g. MB-150X paired unit) with aviation plug-and-play power connection.',
-  'Optional dense hole-grid platform for small or narrow workpieces. Standard hole pitch is 25 mm.',
-  '10 mm thick custom white conveyor belt.',
-  'Conveyor platform precision-ground on a surface grinder for consistent bed flatness.',
-  'High-precision servo motor platform elevation control with 0.01 mm repeat positioning accuracy.',
+  {
+    title: 'Standard and Dense Hole Patterns',
+    text: 'A standard hole pattern covers general sheet parts. An optional dense hole pattern improves vacuum hold-down for small parts and thin sheets.',
+  },
+  {
+    title: '10 mm Custom White Conveyor Belt',
+    text: 'The vacuum table uses a custom white conveyor belt, 10 mm thick.',
+  },
+  {
+    title: 'Surface-Ground Platform',
+    text: 'The platform is precision-ground on a surface grinder.',
+  },
+  {
+    title: 'Servo-Controlled Platform Lift',
+    text: 'A servo motor controls platform lift, with 0.01 mm repeat positioning accuracy.',
+  },
+  {
+    title: 'Paired Vacuum Suction Fan (MB-150X)',
+    text: 'The external vacuum suction fan connects with a plug-and-play aviation power connector.',
+  },
 ] as const
 
 export const vacuumPlatformShots = [

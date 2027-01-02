@@ -97,8 +97,8 @@ export function wetDustCollectorSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: `EUCHIO ${wetDustCollector.code} ${wetDustCollector.name}`,
-    description: wetDustCollector.summary,
+    name: wetDustCollector.cardTitle,
+    description: wetDustCollector.metaDescription,
     image: absoluteUrl(wetDustCollector.image),
     brand: {
       '@type': 'Brand',
