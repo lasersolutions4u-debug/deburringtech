@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { seriesCards } from '../data/productList'
+import { seriesCards, vacuumTableQuote } from '../data/productList'
 import { wetDustCollector } from '../data/wetDustCollector'
 import { mailtoLink, site, whatsappLink } from '../data/site'
 import { reportContactConversion, reportQuoteFormStart } from '../lib/ads'
@@ -159,6 +159,7 @@ export function QuoteForm({
               </option>
             ))}
             <option value={wetDustCollector.quoteValue}>{wetDustCollector.quoteValue}</option>
+            <option value={vacuumTableQuote.quoteValue}>{vacuumTableQuote.quoteValue}</option>
           </select>
         </label>
       ) : selectedSeries ? (
