@@ -400,5 +400,17 @@
     "width": 669,
     "height": 604,
     "srcset": "/selling/servo-platform-lift-640.webp 640w, /selling/servo-platform-lift.webp 669w"
+  },
+  "/selling/vacuum-conveyor-belt-outlet.jpg": {
+    "webp": "/selling/vacuum-conveyor-belt-outlet.webp",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/selling/vacuum-conveyor-belt-outlet-640.webp 640w, /selling/vacuum-conveyor-belt-outlet-960.webp 960w, /selling/vacuum-conveyor-belt-outlet.webp 1200w"
+  },
+  "/selling/150x-vacuum-suction-workshop.jpg": {
+    "webp": "/selling/150x-vacuum-suction-workshop.webp",
+    "width": 1200,
+    "height": 900,
+    "srcset": "/selling/150x-vacuum-suction-workshop-640.webp 640w, /selling/150x-vacuum-suction-workshop-960.webp 960w, /selling/150x-vacuum-suction-workshop.webp 1200w"
   }
 }
