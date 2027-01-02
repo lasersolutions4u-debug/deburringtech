@@ -1,13 +1,20 @@
 import { Link, useLocation } from 'react-router-dom'
+import { isProductsPath } from '../lib/quote'
 
 export function quoteHref(series?: string) {
   if (!series) return '/contact#quote'
   return `/contact?series=${encodeURIComponent(series)}#quote`
 }
 
-export function QuoteClose({ series }: { series?: string }) {
+export function QuoteClose({
+  series,
+  onQuote,
+}: {
+  series?: string
+  onQuote?: () => void
+}) {
   const { pathname } = useLocation()
-  const onProducts = pathname === '/products' || pathname === '/products/'
+  const onProducts = isProductsPath(pathname)
 
   return (
     <section className="section cta-band">
@@ -19,9 +26,23 @@ export function QuoteClose({ series }: { series?: string }) {
           US voltage is available to order.
         </p>
         <div className="btn-group">
-          <Link to={quoteHref(series)} className="btn btn-primary">
-            Get a quote
-          </Link>
+          {onProducts ? (
+            <a
+              className="btn btn-primary"
+              href="#quote"
+              onClick={(event) => {
+                if (!onQuote) return
+                event.preventDefault()
+                onQuote()
+              }}
+            >
+              Get a quote
+            </a>
+          ) : (
+            <Link to={quoteHref(series)} className="btn btn-primary">
+              Get a quote
+            </Link>
+          )}
           {onProducts ? null : (
             <Link to="/products" className="btn btn-ghost">
               View machines

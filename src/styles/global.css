@@ -736,6 +736,58 @@ ul {
   letter-spacing: 0.04em;
 }
 
+.product-card-quote {
+  grid-template-rows: 1fr auto;
+}
+
+.product-card-link {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  color: inherit;
+  min-height: 0;
+}
+
+.product-card-actions {
+  padding: 0 1.2rem 1.25rem;
+}
+
+.product-card-actions .btn {
+  width: 100%;
+}
+
+.products-quote-hero .products-hero-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.products-quote-hero .contact-hero-lead {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.products-quote-form {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.products-quote-hero h1 {
+  max-width: 14ch;
+}
+
+.products-quote-facts {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 0;
+}
+
+.products-quote-contact a {
+  color: var(--text);
+}
+
 .split {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -1449,6 +1501,7 @@ td {
   .footer-grid,
   .contact-grid,
   .contact-hero-grid,
+  .products-quote-hero .products-hero-grid,
   .two-col {
     grid-template-columns: 1fr;
   }
@@ -1464,6 +1517,21 @@ td {
 
   .contact-hero-lead {
     margin-bottom: 1rem;
+  }
+
+  .products-quote-hero .contact-hero-lead,
+  .products-quote-form,
+  .products-quote-facts {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .products-quote-hero .form {
+    padding-right: 4.4rem;
+  }
+
+  .products-quote-hero h1 {
+    max-width: none;
   }
 
   .contact-hero-photo picture,
