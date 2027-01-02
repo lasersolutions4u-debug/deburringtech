@@ -1,6 +1,7 @@
 import { faqs } from './faq'
 import type { Series } from './products'
 import { absoluteUrl, site } from './site'
+import { wetDustCollector } from './wetDustCollector'
 
 export const organizationSchema = {
   '@context': 'https://schema.org',
@@ -89,5 +90,31 @@ export function productSchema(series: Series) {
         value: series.widths.join(', '),
       },
     ],
+  }
+}
+
+export function wetDustCollectorSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: wetDustCollector.cardTitle,
+    description: wetDustCollector.metaDescription,
+    image: absoluteUrl(wetDustCollector.image),
+    brand: {
+      '@type': 'Brand',
+      name: site.brand,
+    },
+    manufacturer: {
+      '@type': 'Organization',
+      name: site.legalName,
+      url: site.companyUrl,
+    },
+    category: 'Wet Dust Collector',
+    url: absoluteUrl(wetDustCollector.path),
+    additionalProperty: wetDustCollector.specs.map((row) => ({
+      '@type': 'PropertyValue',
+      name: row.label,
+      value: row.value,
+    })),
   }
 }

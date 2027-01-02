@@ -2,6 +2,7 @@
 export const routeLoaders = {
   home: () => import('./pages/Home'),
   productDetail: () => import('./pages/ProductDetail'),
+  wetDustCollector: () => import('./pages/WetDustCollector'),
   advantages: () => import('./pages/Advantages'),
   applications: () => import('./pages/Applications'),
   blog: () => import('./pages/Blog'),
@@ -28,6 +29,7 @@ export function preloadForPath(pathname: string) {
 
   if (path === '/products') return Promise.resolve()
   if (path === '/') return routeLoaders.home()
+  if (path === '/products/wet-dust-collector') return routeLoaders.wetDustCollector()
   if (path.startsWith('/products/')) return routeLoaders.productDetail()
   if (path === '/advantages') return routeLoaders.advantages()
   if (path === '/applications') return routeLoaders.applications()

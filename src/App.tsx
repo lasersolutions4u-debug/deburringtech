@@ -8,6 +8,9 @@ const Home = lazy(() => routeLoaders.home().then((module) => ({ default: module.
 const ProductDetail = lazy(() =>
   routeLoaders.productDetail().then((module) => ({ default: module.ProductDetail })),
 )
+const WetDustCollector = lazy(() =>
+  routeLoaders.wetDustCollector().then((module) => ({ default: module.WetDustCollector })),
+)
 const Advantages = lazy(() =>
   routeLoaders.advantages().then((module) => ({ default: module.Advantages })),
 )
@@ -45,6 +48,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="products" element={<Products />} />
+          <Route path="products/wet-dust-collector" element={<WetDustCollector />} />
           <Route path="products/:id" element={<ProductDetail />} />
           <Route path="advantages" element={<Advantages />} />
           <Route path="applications" element={<Applications />} />

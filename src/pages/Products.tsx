@@ -1,13 +1,21 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { OptimizedImage, imageSizes } from '../components/OptimizedImage'
 import { PageMeta } from '../components/PageMeta'
 import { ProductCard } from '../components/ProductCard'
 import { QuoteClose } from '../components/QuoteClose'
 import { QuoteForm } from '../components/QuoteForm'
 import { Reveal } from '../components/Reveal'
-import { finishShots, gritGuide, platforms, seriesCards } from '../data/productList'
+import {
+  finishShots,
+  gritGuide,
+  platforms,
+  seriesCards,
+  vacuumPlatformHighlights,
+  vacuumPlatformShots,
+} from '../data/productList'
 import { mailtoLink, site, whatsappLink } from '../data/site'
+import { euchioDeburringCategoryUrl, wetDustCollector } from '../data/wetDustCollector'
 import { resolveSeriesCode, scrollToQuoteForm } from '../lib/quote'
 
 const quoteFacts = [
@@ -113,6 +121,129 @@ export function Products() {
               </Reveal>
             ))}
           </div>
+          <p className="hold-down-hint">
+            <a href="#vacuum-table">Vacuum Table and Magnetic Table Hold-Down Options</a>
+            {' · '}
+            <a href="#auxiliary-equipment">MB-075C Wet Dust Collector</a>
+          </p>
+        </div>
+      </section>
+
+      <section className="section band" id="vacuum-table">
+        <span id="hold-down" className="anchor-alias" />
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">Workpiece Hold-Down</div>
+            <h2>Vacuum Table and Magnetic Table Hold-Down Options</h2>
+            <p>
+              The hold-down platform keeps sheet metal parts flat and stable under abrasive belts
+              and rotary brushes. Deburring machines can be configured with a marble magnetic table
+              (-M), a vacuum table (-A), or a combined vacuum and magnetic table, depending on your
+              material mix and part size.
+            </p>
+          </div>
+          <div className="card-grid hold-down-options">
+            {platforms.map((p) => (
+              <div className="panel" key={p.id}>
+                <div className="code">{p.suffix}</div>
+                <h3>{p.title}</h3>
+                <ul className="feature-list">
+                  {p.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <ul className="feature-list hold-down-specs">
+            {vacuumPlatformHighlights.map((item) => (
+              <li key={item.title}>
+                <strong>{item.title}</strong>: {item.text}
+              </li>
+            ))}
+          </ul>
+          <div className="gallery hold-down-gallery">
+            {vacuumPlatformShots.map((shot) => (
+              <figure key={shot.src}>
+                <OptimizedImage
+                  src={shot.src}
+                  alt={shot.alt}
+                  sizes={imageSizes.gallery}
+                  className={shot.src.includes('mb-150x') ? 'studio-photo' : undefined}
+                />
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="btn-group" style={{ marginTop: '1.5rem' }}>
+            <a
+              className="btn btn-primary"
+              href="#quote"
+              onClick={(event) => {
+                event.preventDefault()
+                quoteSeries(series)
+              }}
+            >
+              Request a platform recommendation
+            </a>
+            <Link to="/guides/magnetic-vs-vacuum" className="btn btn-ghost">
+              Compare magnetic vs. vacuum tables for deburring machines
+            </Link>
+          </div>
+          <p className="hold-down-links">
+            These hold-down platforms are used on{' '}
+            <a href={euchioDeburringCategoryUrl} target="_blank" rel="noopener noreferrer">
+              deburring and surface treatment machines from Jinan Euchio Machinery Co., Ltd.
+            </a>
+          </p>
+          <p className="hold-down-links">
+            For dust collection on the same line, see the{' '}
+            <Link to="/products/wet-dust-collector/">MB-075C wet dust collector</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="section" id="auxiliary-equipment">
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">Auxiliary Equipment</div>
+            <h2>Wet Dust Collector for Metal Deburring</h2>
+          </div>
+          <article className="product-card product-card-quote auxiliary-card">
+            <Link to={wetDustCollector.path} className="product-card-link">
+              <figure>
+                <OptimizedImage
+                  src={wetDustCollector.image}
+                  alt="MB-075C water cyclone wet dust collector, three studio views"
+                  sizes={imageSizes.card}
+                  className="studio-photo"
+                />
+              </figure>
+              <div className="body">
+                <div className="code">{wetDustCollector.code}</div>
+                <h3>{wetDustCollector.cardTitle}</h3>
+                <p>{wetDustCollector.cardSummary}</p>
+                <div className="meta">
+                  {wetDustCollector.keySpecs.map((spec) => `${spec.label}: ${spec.value}`).join(' · ')}
+                </div>
+              </div>
+            </Link>
+            <div className="product-card-actions auxiliary-card-actions">
+              <Link to={wetDustCollector.path} className="btn btn-ghost">
+                View MB-075C wet dust collector details
+              </Link>
+              <a
+                className="btn btn-primary"
+                href="#quote"
+                onClick={(event) => {
+                  event.preventDefault()
+                  quoteSeries(wetDustCollector.quoteValue)
+                }}
+              >
+                Get a quote
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -135,21 +266,6 @@ export function Products() {
       </section>
 
       <section className="section">
-        <div className="container two-col">
-          {platforms.map((p) => (
-            <div className="panel" key={p.id}>
-              <h3>{p.title}</h3>
-              <ul className="feature-list">
-                {p.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section band">
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Compare</div>
@@ -195,7 +311,7 @@ export function Products() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section band">
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Abrasives</div>

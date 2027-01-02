@@ -370,5 +370,35 @@
     "width": 1600,
     "height": 1194,
     "srcset": "/factory/ship-lift-640.webp 640w, /factory/ship-lift-960.webp 960w, /factory/ship-lift-1280.webp 1280w, /factory/ship-lift.webp 1600w"
+  },
+  "/products/mb-075c-wet-dust-collector.jpg": {
+    "webp": "/products/mb-075c-wet-dust-collector.webp",
+    "width": 1600,
+    "height": 1275,
+    "srcset": "/products/mb-075c-wet-dust-collector-640.webp 640w, /products/mb-075c-wet-dust-collector-960.webp 960w, /products/mb-075c-wet-dust-collector-1280.webp 1280w, /products/mb-075c-wet-dust-collector.webp 1600w"
+  },
+  "/selling/mb-150x-vacuum-suction-motor.jpg": {
+    "webp": "/selling/mb-150x-vacuum-suction-motor.webp",
+    "width": 1600,
+    "height": 1353,
+    "srcset": "/selling/mb-150x-vacuum-suction-motor-640.webp 640w, /selling/mb-150x-vacuum-suction-motor-960.webp 960w, /selling/mb-150x-vacuum-suction-motor-1280.webp 1280w, /selling/mb-150x-vacuum-suction-motor.webp 1600w"
+  },
+  "/selling/vacuum-table-hole-pattern.jpg": {
+    "webp": "/selling/vacuum-table-hole-pattern.webp",
+    "width": 1600,
+    "height": 1200,
+    "srcset": "/selling/vacuum-table-hole-pattern-640.webp 640w, /selling/vacuum-table-hole-pattern-960.webp 960w, /selling/vacuum-table-hole-pattern-1280.webp 1280w, /selling/vacuum-table-hole-pattern.webp 1600w"
+  },
+  "/selling/vacuum-belt-10mm.jpg": {
+    "webp": "/selling/vacuum-belt-10mm.webp",
+    "width": 1600,
+    "height": 930,
+    "srcset": "/selling/vacuum-belt-10mm-640.webp 640w, /selling/vacuum-belt-10mm-960.webp 960w, /selling/vacuum-belt-10mm-1280.webp 1280w, /selling/vacuum-belt-10mm.webp 1600w"
+  },
+  "/selling/servo-platform-lift.jpg": {
+    "webp": "/selling/servo-platform-lift.webp",
+    "width": 669,
+    "height": 604,
+    "srcset": "/selling/servo-platform-lift-640.webp 640w, /selling/servo-platform-lift.webp 669w"
   }
 }

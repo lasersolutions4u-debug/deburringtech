@@ -87,21 +87,75 @@ export const seriesCards: SeriesCard[] = [
 export const platforms = [
   {
     id: 'magnetic',
-    title: 'Magnetic table',
+    suffix: '-M',
+    title: 'Magnetic Table (-M)',
     points: [
-      'Cost-effective holding for ferrous materials (e.g. carbon steel)',
-      'Marble base ground to ~0.05 mm flatness on magnetic machines',
-      'Not suitable for aluminum, copper, or austenitic stainless',
+      'Marble magnetic table for carbon steel and other ferromagnetic sheet metal.',
+      'Holds flat ferrous parts magnetically, without a separate vacuum fan.',
     ],
   },
   {
     id: 'vacuum',
-    title: 'Vacuum table',
+    suffix: '-A',
+    title: 'Vacuum Table (-A)',
     points: [
-      'Holds aluminum, copper, stainless, and carbon steel',
-      '25 mm hole pitch standard; denser grids available for tiny parts',
-      'Requires a vacuum blower; preferred when budget allows',
+      'Vacuum hold-down for non-magnetic and mixed metals, including stainless steel, aluminum, copper, and carbon steel.',
+      'A separate vacuum suction fan, the paired MB-150X, draws parts down onto the conveyor belt. The fan uses a plug-and-play aviation power connector.',
     ],
+  },
+  {
+    id: 'combined',
+    suffix: 'Vacuum + magnetic',
+    title: 'Combined Vacuum and Magnetic Table',
+    points: [
+      'Combines vacuum hold-down and magnetic clamping for shops that run ferrous and non-ferrous sheet metal on the same line.',
+    ],
+  },
+] as const
+
+export const vacuumPlatformHighlights = [
+  {
+    title: 'Standard and Dense Hole Patterns',
+    text: 'A standard hole pattern covers general sheet parts. An optional dense hole pattern improves vacuum hold-down for small parts and thin sheets.',
+  },
+  {
+    title: '10 mm Custom White Conveyor Belt',
+    text: 'The vacuum table uses a custom white conveyor belt, 10 mm thick.',
+  },
+  {
+    title: 'Surface-Ground Platform',
+    text: 'The platform is precision-ground on a surface grinder.',
+  },
+  {
+    title: 'Servo-Controlled Platform Lift',
+    text: 'A servo motor controls platform lift, with 0.01 mm repeat positioning accuracy.',
+  },
+  {
+    title: 'Paired Vacuum Suction Fan (MB-150X)',
+    text: 'The external vacuum suction fan connects with a plug-and-play aviation power connector.',
+  },
+] as const
+
+export const vacuumPlatformShots = [
+  {
+    src: '/selling/vacuum-table-hole-pattern.jpg',
+    caption: 'Vacuum table hole grid — standard vs dense pattern, with steel ruler',
+    alt: 'Vacuum adsorption table showing standard and dense hole grids beside a steel ruler',
+  },
+  {
+    src: '/selling/mb-150x-vacuum-suction-motor.jpg',
+    caption: 'MB-150X vacuum suction motor unit — two studio views',
+    alt: 'MB-150X vacuum suction motor unit, two studio angles',
+  },
+  {
+    src: '/selling/vacuum-belt-10mm.jpg',
+    caption: '10 mm thick custom white conveyor belt',
+    alt: 'Close-up of a 10 mm thick custom white conveyor belt measured with a steel ruler',
+  },
+  {
+    src: '/selling/servo-platform-lift.jpg',
+    caption: 'High-precision servo motor platform lift — 0.01 mm repeat positioning accuracy',
+    alt: 'Servo motor platform lift mechanism for 0.01 mm repeat positioning accuracy',
   },
 ] as const
 

@@ -1,4 +1,5 @@
 import { seriesCards } from '../data/productList'
+import { wetDustCollector, wetDustCollectorQuoteAliases } from '../data/wetDustCollector'
 
 export const PRODUCTS_QUOTE_ID = 'quote'
 
@@ -6,9 +7,15 @@ export function isProductsPath(pathname: string) {
   return pathname === '/products' || pathname === '/products/'
 }
 
+function isWetDustCollectorQuote(value: string) {
+  const normalized = value.trim().toLowerCase()
+  return wetDustCollectorQuoteAliases.some((alias) => alias.toLowerCase() === normalized)
+}
+
 export function resolveSeriesCode(raw?: string | null) {
   const value = (raw || '').trim().slice(0, 40)
   if (!value) return ''
+  if (isWetDustCollectorQuote(value)) return wetDustCollector.quoteValue
   const match = seriesCards.find(
     (item) =>
       item.code === value ||
