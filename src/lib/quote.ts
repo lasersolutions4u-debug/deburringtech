@@ -1,4 +1,4 @@
-import { seriesCards } from '../data/productList'
+import { seriesCards, vacuumTableQuote } from '../data/productList'
 import { wetDustCollector, wetDustCollectorQuoteAliases } from '../data/wetDustCollector'
 
 export const PRODUCTS_QUOTE_ID = 'quote'
@@ -12,10 +12,16 @@ function isWetDustCollectorQuote(value: string) {
   return wetDustCollectorQuoteAliases.some((alias) => alias.toLowerCase() === normalized)
 }
 
+function isVacuumTableQuote(value: string) {
+  const normalized = value.trim().toLowerCase()
+  return vacuumTableQuote.aliases.some((alias) => alias.toLowerCase() === normalized)
+}
+
 export function resolveSeriesCode(raw?: string | null) {
   const value = (raw || '').trim().slice(0, 40)
   if (!value) return ''
   if (isWetDustCollectorQuote(value)) return wetDustCollector.quoteValue
+  if (isVacuumTableQuote(value)) return vacuumTableQuote.quoteValue
   const match = seriesCards.find(
     (item) =>
       item.code === value ||

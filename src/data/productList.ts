@@ -136,6 +136,47 @@ export const vacuumPlatformHighlights = [
   },
 ] as const
 
+/** Quote-form value for vacuum hold-down. Kept off seriesCards so Home/Contact stay machine-only. */
+export const vacuumTableQuote = {
+  quoteValue: 'Vacuum Table Hold-Down',
+  aliases: [
+    'Vacuum Table Hold-Down',
+    'Vacuum Table',
+    'VACUUM TABLE',
+    'vacuum-table',
+    'vacuum table',
+  ],
+} as const
+
+/** Extra listing cards for /products/ only — not part of the 7 deburring series. */
+export const productsPageExtraCards = [
+  {
+    id: 'wet-dust-collector',
+    code: 'WET DUST COLLECTOR',
+    name: 'MB-075C — Water Cyclone Wet Dust Collector',
+    process: '7.5 kW · 6,300 m³/h · 99.99% @ 0.3 μm',
+    summary:
+      'Water cyclone wet dust collector for metal dust from carbon steel, stainless steel, and aluminum deburring.',
+    image: '/products/mb-075c-wet-dust-collector.jpg',
+    href: '/products/wet-dust-collector/',
+    imageAlt: 'MB-075C water cyclone wet dust collector, three studio views',
+    imageClassName: 'studio-photo',
+    quoteLabel: 'Quote MB-075C',
+  },
+  {
+    id: 'vacuum-table',
+    code: 'WORKPIECE HOLD-DOWN',
+    name: 'Vacuum Table — Hold-Down Platform',
+    process: 'Standard 25 mm grid · Optional dense pattern · MB-150X fan',
+    summary:
+      'Vacuum hold-down for non-magnetic aluminum, stainless steel, copper, and mixed metals, with a standard 25 mm hole grid and optional dense pattern.',
+    image: '/selling/vacuum-table-hole-pattern.jpg',
+    href: '#vacuum-table',
+    imageAlt: 'Vacuum adsorption table showing standard and dense hole grids beside a steel ruler',
+    quoteLabel: 'Quote Vacuum Table',
+  },
+] as const
+
 export const vacuumPlatformShots = [
   {
     src: '/selling/vacuum-table-hole-pattern.jpg',

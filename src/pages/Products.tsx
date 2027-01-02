@@ -10,9 +10,11 @@ import {
   finishShots,
   gritGuide,
   platforms,
+  productsPageExtraCards,
   seriesCards,
   vacuumPlatformHighlights,
   vacuumPlatformShots,
+  vacuumTableQuote,
 } from '../data/productList'
 import { mailtoLink, site, whatsappLink } from '../data/site'
 import { euchioDeburringCategoryUrl, wetDustCollector } from '../data/wetDustCollector'
@@ -39,6 +41,14 @@ export function Products() {
     const search = nextSeries ? `?series=${encodeURIComponent(nextSeries)}` : ''
     window.history.replaceState(null, '', `/products/${search}#quote`)
     scrollToQuoteForm()
+  }
+
+  function scrollToVacuumTable(event: { preventDefault: () => void }) {
+    event.preventDefault()
+    const target = document.getElementById('vacuum-table')
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const search = series ? `?series=${encodeURIComponent(series)}` : ''
+    window.history.replaceState(null, '', `/products/${search}#vacuum-table`)
   }
 
   return (
@@ -109,7 +119,7 @@ export function Products() {
 
       <section className="section">
         <div className="container">
-          <div className="card-grid">
+          <div className="card-grid product-listing-grid">
             {seriesCards.map((s, i) => (
               <Reveal key={s.id} delay={i * 50}>
                 <ProductCard
@@ -120,12 +130,27 @@ export function Products() {
                 />
               </Reveal>
             ))}
+            {productsPageExtraCards.map((card, i) => (
+              <Reveal key={card.id} delay={(seriesCards.length + i) * 50}>
+                <ProductCard
+                  series={card}
+                  href={card.href}
+                  imageAlt={card.imageAlt}
+                  imageClassName={'imageClassName' in card ? card.imageClassName : undefined}
+                  quoteHref="#quote"
+                  quoteLabel={card.quoteLabel}
+                  onCardClick={card.id === 'vacuum-table' ? scrollToVacuumTable : undefined}
+                  onQuote={() =>
+                    quoteSeries(
+                      card.id === 'wet-dust-collector'
+                        ? wetDustCollector.quoteValue
+                        : vacuumTableQuote.quoteValue,
+                    )
+                  }
+                />
+              </Reveal>
+            ))}
           </div>
-          <p className="hold-down-hint">
-            <a href="#vacuum-table">Vacuum Table and Magnetic Table Hold-Down Options</a>
-            {' · '}
-            <a href="#auxiliary-equipment">MB-075C Wet Dust Collector</a>
-          </p>
         </div>
       </section>
 
@@ -208,42 +233,18 @@ export function Products() {
           <div className="section-head">
             <div className="eyebrow">Auxiliary Equipment</div>
             <h2>Wet Dust Collector for Metal Deburring</h2>
+            <p>{wetDustCollector.cardSummary}</p>
           </div>
-          <article className="product-card product-card-quote auxiliary-card">
-            <Link to={wetDustCollector.path} className="product-card-link">
-              <figure>
-                <OptimizedImage
-                  src={wetDustCollector.image}
-                  alt="MB-075C water cyclone wet dust collector, three studio views"
-                  sizes={imageSizes.card}
-                  className="studio-photo"
-                />
-              </figure>
-              <div className="body">
-                <div className="code">{wetDustCollector.code}</div>
-                <h3>{wetDustCollector.cardTitle}</h3>
-                <p>{wetDustCollector.cardSummary}</p>
-                <div className="meta">
-                  {wetDustCollector.keySpecs.map((spec) => `${spec.label}: ${spec.value}`).join(' · ')}
-                </div>
-              </div>
-            </Link>
-            <div className="product-card-actions auxiliary-card-actions">
-              <Link to={wetDustCollector.path} className="btn btn-ghost">
-                View MB-075C wet dust collector details
-              </Link>
-              <a
-                className="btn btn-primary"
-                href="#quote"
-                onClick={(event) => {
-                  event.preventDefault()
-                  quoteSeries(wetDustCollector.quoteValue)
-                }}
-              >
-                Get a quote
-              </a>
-            </div>
-          </article>
+          <ul className="feature-list">
+            {wetDustCollector.keySpecs.map((spec) => (
+              <li key={spec.label}>
+                {spec.label}: {spec.value}
+              </li>
+            ))}
+          </ul>
+          <p className="hold-down-links">
+            <Link to="/products/wet-dust-collector/">View MB-075C wet dust collector details</Link>
+          </p>
         </div>
       </section>
 
